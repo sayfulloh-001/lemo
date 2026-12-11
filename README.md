@@ -1,0 +1,32 @@
+# Lemo
+
+Gamified 30+ day English podcast & vocabulary learning web application built with React, TypeScript, Vite, Express, and Supabase.
+
+## Key Features
+
+- **Google Authentication & Onboarding**: Google Identity Services sign-in verified server-side, followed by a 3-step interactive guide.
+- **08:00 & 20:00 Sequential Game Journey**: Morning (`08:00`) and evening (`20:00`) lessons unlock in strict sequence with live countdown timers.
+- **Automated Speed-Stage Video Player**: Enforced automatic progression (`1× → 1.5× → 2× → 2.5×`), mandatory vocabulary memorization (`Yodladim`), and a final `1×` replay before awarding `+1 coin`.
+- **Content Protection**: Dynamic user-email watermark, blocked context menu, seek-ahead lock, and tab-blur/PrintScreen deterrent (`useScreenShield`). Native mobile screenshot blocking (`FLAG_SECURE`) can be added when packaging with Capacitor.
+- **4 Languages & Light/Dark Themes**: Full UI support for Uzbek (`UZ`), Russian (`RU`), English (`EN`), and Turkish (`TR`), plus Day/Night theme toggle.
+- **Tests, Vocabulary, Gifts & Read-Only Profile**: Admin-published tests, saved memorized words with pronunciation, rectangular gift cards with phone order flow, and immutable Google profile.
+- **Admin Panel (`sayfulloh822@gmail.com`)**: Daily & total user analytics, dynamic day/episode CRUD (supports Day 31+, replacing/deleting any day), video & gift image uploads, test management, and incoming gift orders.
+
+## Setup & Run Locally
+
+1. Copy `.env.example` to `.env` and fill in your Google OAuth Client ID and Supabase credentials.
+2. Run the SQL migrations in `supabase/migrations/` in your Supabase SQL Editor.
+3. Install dependencies and start both backend and frontend:
+
+```bash
+npm install
+npm run server
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run lint
+npm run build
+```
