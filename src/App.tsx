@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import {
   ChevronRight,
   Coins,
-  Gift,
+  Gamepad2,
   Headphones,
   Languages,
   Sparkles,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { LessonPlayer } from './components/podcast/LessonPlayer'
 import { translations } from './i18n/translations'
-import { GiftsPage } from './pages/GiftsPage'
+import { GamesPage } from './pages/GamesPage'
 import { PodcastsPage } from './pages/PodcastsPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { VocabularyPage } from './pages/VocabularyPage'
@@ -23,11 +23,9 @@ import {
   updatePreferences,
 } from './services/authService'
 import { listEpisodes } from './services/episodeService'
-import { listGifts } from './services/giftService'
 import { EMPTY_PROGRESS, saveLessonStage } from './services/progressService'
 import type {
   Episode,
-  GiftItem,
   GoogleProfile,
   Language,
   LessonStage,
@@ -36,7 +34,7 @@ import type {
 import './index.css'
 
 const AdminPage = lazy(() => import('./admin/pages/AdminProductionPage'))
-type View = 'podcasts' | 'vocabulary' | 'gifts' | 'profile' | 'admin'
+type View = 'podcasts' | 'vocabulary' | 'games' | 'profile' | 'admin'
 
 declare global {
   interface Window {
@@ -67,18 +65,13 @@ export default function App() {
 
   const [progress, setProgress] = useState<UserProgress>(EMPTY_PROGRESS)
   const [episodes, setEpisodes] = useState<Episode[]>([])
-  const [gifts, setGifts] = useState<GiftItem[]>([])
   const [activeEpisode, setActiveEpisode] = useState<Episode | null>(null)
 
   const t = translations[language]
 
   const loadAppContent = useCallback(async () => {
-    const [epList, giftList] = await Promise.all([
-      listEpisodes().catch(() => []),
-      listGifts().catch(() => []),
-    ])
+    const epList = await listEpisodes().catch(() => [])
     setEpisodes(epList)
-    setGifts(giftList)
   }, [])
 
   // Load authenticated session, progress, and preferences entirely from the server
@@ -420,11 +413,11 @@ export default function App() {
           </button>
           <button
             type="button"
-            className={view === 'gifts' ? 'active' : ''}
-            onClick={() => setView('gifts')}
+            className={view === 'games' ? 'active' : ''}
+            onClick={() => setView('games')}
           >
-            <Gift size={19} />
-            {t.navGifts}
+            <Gamepad2 size={19} />
+            {t.navGames}
           </button>
           <button
             type="button"
@@ -451,16 +444,17 @@ export default function App() {
             progress={progress}
             user={user}
             t={t}
-            onOpenGifts={() => setView('gifts')}
+            onOpenGames={() => setView('games')}
           />
         )}
-        {view === 'gifts' && (
-          <GiftsPage
-            gifts={gifts}
-            coins={progress.coins}
+        {view === 'games' && (
+          <GamesPage
+            progress={progress}
+            episodes={episodes}
             user={user}
             t={t}
             onCoinsChange={handleCoinsChange}
+            onOpenPodcasts={() => setView('podcasts')}
           />
         )}
         {view === 'profile' && (
@@ -498,11 +492,11 @@ export default function App() {
         </button>
         <button
           type="button"
-          className={view === 'gifts' ? 'active' : ''}
-          onClick={() => setView('gifts')}
+          className={view === 'games' ? 'active' : ''}
+          onClick={() => setView('games')}
         >
-          <Gift size={21} />
-          <span>{t.navGifts}</span>
+          <Gamepad2 size={21} />
+          <span>{t.navGames}</span>
         </button>
         <button
           type="button"

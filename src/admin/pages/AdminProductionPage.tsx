@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeft,
   Edit3,
-  Gift,
   Headphones,
   Plus,
   Search,
@@ -10,11 +9,7 @@ import {
   Upload,
   Users,
 } from 'lucide-react'
-import {
-  fetchAdminAnalytics,
-  fetchGiftOrders,
-  updateGiftOrderStatus,
-} from '../../services/adminService'
+import { fetchAdminAnalytics } from '../../services/adminService'
 import {
   deleteEpisode,
   listEpisodes,
@@ -23,22 +18,14 @@ import {
   upsertEpisode,
 } from '../../services/episodeService'
 import {
-  deleteGift,
-  listGifts,
-  uploadGiftImage,
-  upsertGift,
-} from '../../services/giftService'
-import {
   COURSE_LEVELS,
   type AdminAnalytics,
   type CourseLevel,
   type Episode,
-  type GiftItem,
-  type GiftOrder,
   type VocabularyItem,
 } from '../../types/models'
 
-type AdminTab = 'podcasts' | 'gifts' | 'users'
+type AdminTab = 'podcasts' | 'users'
 
 function buildEpisodeId(level: CourseLevel, day: number, period: Episode['period']) {
   return level === 'A1' ? `day-${day}-${period}` : `${level.toLowerCase()}-day-${day}-${period}`
@@ -47,14 +34,11 @@ function buildEpisodeId(level: CourseLevel, day: number, period: Episode['period
 export default function AdminProductionPage({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState<AdminTab>('podcasts')
   const [episodes, setEpisodes] = useState<Episode[]>([])
-  const [gifts, setGifts] = useState<GiftItem[]>([])
-  const [orders, setOrders] = useState<GiftOrder[]>([])
   const [analytics, setAnalytics] = useState<AdminAnalytics>({
     totalUsers: 0,
     activeToday: 0,
     completedLessons: 0,
     totalEpisodes: 0,
-    pendingOrders: 0,
     users: [],
   })
 
@@ -62,22 +46,17 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
   const [levelFilter, setLevelFilter] = useState<'ALL' | CourseLevel>('ALL')
   const [period, setPeriod] = useState<'all' | 'morning' | 'evening'>('all')
   const [editingEpisode, setEditingEpisode] = useState<Episode | null>(null)
-  const [editingGift, setEditingGift] = useState<Partial<GiftItem> | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   const reloadAll = useCallback(async () => {
     setError('')
     try {
-      const [epList, giftList, orderList, statsData] = await Promise.all([
+      const [epList, statsData] = await Promise.all([
         listEpisodes(),
-        listGifts(),
-        fetchGiftOrders(),
         fetchAdminAnalytics(),
       ])
       setEpisodes(epList)
-      setGifts(giftList)
-      setOrders(orderList)
       setAnalytics(statsData)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Admin ma’lumotlarini yuklab bo‘lmadi')
@@ -90,16 +69,12 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
     let active = true
     void (async () => {
       try {
-        const [epList, giftList, orderList, statsData] = await Promise.all([
+        const [epList, statsData] = await Promise.all([
           listEpisodes(),
-          listGifts(),
-          fetchGiftOrders(),
           fetchAdminAnalytics(),
         ])
         if (!active) return
         setEpisodes(epList)
-        setGifts(giftList)
-        setOrders(orderList)
         setAnalytics(statsData)
       } catch (caught) {
         if (!active) return
@@ -188,38 +163,6 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
     }
   }
 
-  const handleSaveGift = async (draft: Partial<GiftItem>) => {
-    setError('')
-    try {
-      await upsertGift(draft)
-      setEditingGift(null)
-      await reloadAll()
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Sovg‘a saqlanmadi')
-    }
-  }
-
-  const handleDeleteGift = async (gift: GiftItem) => {
-    if (!window.confirm(`${gift.name} o‘chirilsinmi?`)) return
-    setError('')
-    try {
-      await deleteGift(gift.id)
-      await reloadAll()
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Sovg‘a o‘chirilmadi')
-    }
-  }
-
-  const handleOrderStatus = async (orderId: string, status: GiftOrder['status']) => {
-    setError('')
-    try {
-      await updateGiftOrderStatus(orderId, status)
-      await reloadAll()
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Holat yangilanmadi')
-    }
-  }
-
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
@@ -236,13 +179,6 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             onClick={() => setTab('podcasts')}
           >
             <Headphones size={17} /> Podkastlar
-          </button>
-          <button
-            type="button"
-            className={tab === 'gifts' ? 'active' : ''}
-            onClick={() => setTab('gifts')}
-          >
-            <Gift size={17} /> Sovg‘alar & Buyurtmalar
           </button>
           <button
             type="button"
@@ -265,13 +201,6 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             onClick={() => setTab('podcasts')}
           >
             Podkastlar
-          </button>
-          <button
-            type="button"
-            className={tab === 'gifts' ? 'active' : ''}
-            onClick={() => setTab('gifts')}
-          >
-            Sovg‘alar ({analytics.pendingOrders})
           </button>
           <button
             type="button"
@@ -299,9 +228,9 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             <small>Tugatilgan dars: {analytics.completedLessons}</small>
           </article>
           <article>
-            <span>Yangi buyurtmalar</span>
-            <b>{analytics.pendingOrders}</b>
-            <small>Sovg‘alar bo‘limi</small>
+            <span>Jami so‘zlar</span>
+            <b>{episodes.reduce((sum, ep) => sum + ep.vocabulary.length, 0)}</b>
+            <small>Darslardagi lug‘at</small>
           </article>
         </section>
 
@@ -425,105 +354,6 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
               </>
             )}
 
-            {tab === 'gifts' && (
-              <>
-                <header className="admin-header">
-                  <div>
-                    <span>BUYURTMALAR</span>
-                    <h1>Sovg‘a buyurtmalari ({orders.length})</h1>
-                  </div>
-                </header>
-
-                <section className="admin-table-card" style={{ marginBottom: 20 }}>
-                  {orders.length === 0 ? (
-                    <p style={{ color: '#888', fontSize: 13 }}>Hozircha buyurtmalar kelib tushmagan.</p>
-                  ) : (
-                    <div className="admin-list-stack">
-                      {orders.map((order) => (
-                        <div className="admin-item-card" key={order.id}>
-                          <div>
-                            <b>
-                              {order.giftName} ({order.coinsSpent} coin)
-                            </b>
-                            <small>
-                              {order.userName} • {order.userEmail}
-                            </small>
-                            <p>
-                              Telefon: <strong>{order.phone}</strong> •{' '}
-                              {new Date(order.createdAt).toLocaleString()}
-                            </p>
-                          </div>
-                          <select
-                            value={order.status}
-                            onChange={(e) =>
-                              void handleOrderStatus(order.id, e.target.value as GiftOrder['status'])
-                            }
-                          >
-                            <option value="pending">Kutilmoqda</option>
-                            <option value="contacted">Bog‘lanildi</option>
-                            <option value="completed">Topshirildi</option>
-                            <option value="cancelled">Bekor qilindi</option>
-                          </select>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-
-                <header className="admin-header">
-                  <div>
-                    <span>KATALOG</span>
-                    <h1>Sovg‘alar ({gifts.length})</h1>
-                  </div>
-                  <button
-                    type="button"
-                    className="admin-add"
-                    onClick={() => setEditingGift({ name: '', coins: 10, imageUrl: '' })}
-                  >
-                    <Plus size={18} /> Yangi sovg‘a
-                  </button>
-                </header>
-
-                <section className="admin-table-card">
-                  <div className="admin-list-stack">
-                    {gifts.map((gift) => (
-                      <div className="admin-item-card" key={gift.id}>
-                        <div className="admin-gift-row">
-                          {gift.imageUrl ? (
-                            <img src={gift.imageUrl} alt={gift.name} />
-                          ) : (
-                            <div className="gift-mini-placeholder">
-                              <Gift size={20} />
-                            </div>
-                          )}
-                          <div>
-                            <b>{gift.name}</b>
-                            <small>{gift.coins} coin</small>
-                          </div>
-                        </div>
-                        <div className="row-actions">
-                          <button
-                            type="button"
-                            onClick={() => setEditingGift(gift)}
-                            title="Tahrirlash"
-                          >
-                            <Edit3 size={15} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void handleDeleteGift(gift)}
-                            title="O‘chirish"
-                          >
-                            <Trash2 size={15} />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              </>
-            )}
-
             {tab === 'users' && (
               <>
                 <header className="admin-header">
@@ -566,14 +396,6 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             episode={editingEpisode}
             onSave={handleSaveEpisode}
             onCancel={() => setEditingEpisode(null)}
-          />
-        )}
-
-        {editingGift && (
-          <GiftEditor
-            gift={editingGift}
-            onSave={handleSaveGift}
-            onCancel={() => setEditingGift(null)}
           />
         )}
       </main>
@@ -839,96 +661,6 @@ function EpisodeEditor({
                 vocabulary: draft.vocabulary.filter((v) => v.word.trim()),
               })
             }
-          >
-            Saqlash
-          </button>
-        </div>
-      </section>
-    </div>
-  )
-}
-
-function GiftEditor({
-  gift,
-  onSave,
-  onCancel,
-}: {
-  gift: Partial<GiftItem>
-  onSave: (gift: Partial<GiftItem>) => Promise<void>
-  onCancel: () => void
-}) {
-  const [name, setName] = useState(gift.name || '')
-  const [coins, setCoins] = useState(gift.coins || 10)
-  const [imageUrl, setImageUrl] = useState(gift.imageUrl || '')
-  const [uploading, setUploading] = useState(false)
-  const [err, setErr] = useState('')
-
-  const upload = async (file?: File) => {
-    if (!file) return
-    setUploading(true)
-    setErr('')
-    try {
-      const url = await uploadGiftImage(file, gift.id || 'new-gift')
-      setImageUrl(url)
-    } catch (caught) {
-      setErr(caught instanceof Error ? caught.message : 'Rasm yuklanmadi')
-    } finally {
-      setUploading(false)
-    }
-  }
-
-  return (
-    <div className="modal-backdrop">
-      <section className="editor-modal">
-        <h2>Sovg‘a ma’lumotlari</h2>
-        {err && <div className="admin-error">{err}</div>}
-        <label>
-          Sovg‘a nomi
-          <input value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label>
-          Narxi (coin)
-          <input
-            type="number"
-            min="1"
-            value={coins}
-            onChange={(e) => setCoins(Math.max(1, Number(e.target.value || 1)))}
-          />
-        </label>
-        <label>
-          Sovg‘a rasmi
-          <button
-            type="button"
-            className="upload-button"
-            onClick={() => document.getElementById('gift-image-file')?.click()}
-          >
-            <Upload size={16} /> {uploading ? 'Yuklanmoqda...' : 'Rasm yuklash'}
-          </button>
-          <input
-            id="gift-image-file"
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(e) => void upload(e.target.files?.[0])}
-          />
-        </label>
-        <label>
-          Rasm URL
-          <input
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            placeholder="https://..."
-          />
-        </label>
-        <div className="editor-actions">
-          <button type="button" onClick={onCancel}>
-            Bekor qilish
-          </button>
-          <button
-            type="button"
-            className="admin-save"
-            disabled={uploading}
-            onClick={() => void onSave({ id: gift.id, name, coins, imageUrl })}
           >
             Saqlash
           </button>

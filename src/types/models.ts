@@ -69,25 +69,6 @@ export type TestAttempt = {
   isCorrect: boolean
 }
 
-export type GiftItem = {
-  id: string
-  name: string
-  coins: number
-  imageUrl?: string | null
-}
-
-export type GiftOrder = {
-  id: string
-  userEmail: string
-  userName: string
-  giftId: string
-  giftName: string
-  coinsSpent: number
-  phone: string
-  status: 'pending' | 'contacted' | 'completed' | 'cancelled'
-  createdAt: string
-}
-
 export type UserProgress = {
   coins: number
   unlockedDay: number
@@ -115,7 +96,6 @@ export type AdminAnalytics = {
   activeToday: number
   completedLessons: number
   totalEpisodes: number
-  pendingOrders: number
   users: AdminUserRow[]
 }
 

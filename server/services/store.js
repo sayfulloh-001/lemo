@@ -724,6 +724,53 @@ export const store = {
     )
   },
 
+  async awardGameCoins({ email, score, total }) {
+    const normalizedEmail = email.trim().toLowerCase()
+    const safeTotal = Math.max(1, Number(total || 1))
+    const safeScore = Math.max(0, Math.min(safeTotal, Number(score || 0)))
+    const passed = safeScore / safeTotal >= 0.6
+    const delta = passed ? 1 : 0
+
+    return runWithStore(
+      async (sb) => {
+        const { data: profile, error: pErr } = await sb
+          .from('profiles')
+          .select('id, coins')
+          .eq('email', normalizedEmail)
+          .single()
+        if (pErr) throw pErr
+
+        const currentCoins = Number(profile.coins || 0)
+        if (delta === 0) {
+          return { coins: currentCoins, awarded: 0 }
+        }
+        const nextCoins = currentCoins + delta
+        const { error: uErr } = await sb
+          .from('profiles')
+          .update({ coins: nextCoins })
+          .eq('id', profile.id)
+        if (uErr) throw uErr
+        return { coins: nextCoins, awarded: delta }
+      },
+      async () => {
+        const db = await readLocalDb()
+        const user = db.users[normalizedEmail]
+        if (!user) {
+          const error = new Error('Foydalanuvchi topilmadi')
+          error.status = 404
+          throw error
+        }
+        const currentCoins = Number(user.coins || 0)
+        if (delta === 0) {
+          return { coins: currentCoins, awarded: 0 }
+        }
+        user.coins = currentCoins + delta
+        await writeLocalDb(db)
+        return { coins: user.coins, awarded: delta }
+      },
+    )
+  },
+
   async listEpisodes() {
     return runWithStore(
       async (sb) => {

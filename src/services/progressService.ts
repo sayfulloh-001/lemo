@@ -20,3 +20,15 @@ export async function saveLessonStage(
     stage,
   })
 }
+
+export async function awardGameReward(
+  gameId: string,
+  score: number,
+  total: number,
+): Promise<{ coins: number; awarded: number }> {
+  return apiClient.post<{ coins: number; awarded: number }>('/api/progress/game-reward', {
+    gameId,
+    score,
+    total,
+  })
+}
