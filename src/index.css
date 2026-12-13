@@ -1967,6 +1967,53 @@ em {
   max-width: 980px;
 }
 
+.games-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.random-game-btn {
+  height: 40px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.games-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.games-cat-pills button {
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.games-cat-pills button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
 .games-subtitle {
   margin: 4px 0 0;
   font-size: 14px;
@@ -2480,6 +2527,245 @@ em {
 .scramble-util-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.scramble-slot.fixed {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--surface-soft);
+  cursor: default;
+}
+
+/* Hidden Memory Grid */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.memory-tile {
+  min-height: 78px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.memory-tile.open {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--coral);
+  align-content: center;
+  gap: 3px;
+}
+
+.memory-tile.open small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.memory-tile.open b {
+  font-size: 13px;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.memory-tile.matched {
+  border-color: var(--green);
+  background: rgba(111, 128, 104, 0.16);
+  color: var(--green);
+}
+
+/* Typing & Dictation */
+.typing-form {
+  display: grid;
+  gap: 12px;
+}
+
+.typing-input {
+  width: 100%;
+  height: 54px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  outline: 0;
+}
+
+.typing-input:focus {
+  border-color: var(--coral);
+}
+
+.typing-input.correct {
+  border-color: var(--green);
+  background: rgba(111, 128, 104, 0.12);
+}
+
+.typing-input.wrong {
+  border-color: #d6675a;
+  background: rgba(214, 103, 90, 0.12);
+}
+
+.typing-reveal {
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.typing-reveal.correct {
+  background: #edf3e7;
+  color: #4f6646;
+}
+
+.typing-reveal.wrong {
+  background: #fdeceb;
+  color: #a44d40;
+}
+
+/* Odd One Out */
+.odd-one-list {
+  display: grid;
+  gap: 10px;
+}
+
+.odd-one-row {
+  min-height: 56px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.odd-one-row b {
+  font-size: 15px;
+}
+
+.odd-one-row span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.odd-one-row em {
+  font-style: normal;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: right;
+  flex: 1;
+}
+
+.odd-one-row.correct {
+  border-color: var(--green);
+  background: rgba(111, 128, 104, 0.16);
+}
+
+.odd-one-row.wrong {
+  border-color: #d6675a;
+  background: rgba(214, 103, 90, 0.16);
+}
+
+/* Hangman */
+.hangman-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hangman-lives .alive {
+  color: #e11d48;
+}
+
+.hangman-lives .dead {
+  color: var(--border);
+}
+
+.hangman-keyboard {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.kb-key {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.kb-key.hit {
+  border-color: var(--green);
+  background: rgba(111, 128, 104, 0.2);
+  color: var(--green);
+}
+
+.kb-key.miss {
+  opacity: 0.28;
+}
+
+/* Flashcards */
+.flashcard-box {
+  min-height: 190px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--cream);
+  padding: 24px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.flashcard-box.flipped {
+  background: var(--surface-soft);
+  border-color: var(--coral);
+}
+
+.flashcard-box h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(22px, 4vw, 30px);
+  margin: 0;
+}
+
+.flashcard-word-echo {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.marathon-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--coral);
+  font-weight: 800;
 }
 
 /* Blitz Game */
