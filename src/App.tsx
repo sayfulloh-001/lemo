@@ -2,14 +2,15 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import {
   BookOpenText,
   ChevronRight,
-  Coins,
   Headphones,
   Languages,
+  PenTool,
   Sparkles,
   User,
 } from 'lucide-react'
 import { LessonPlayer } from './components/podcast/LessonPlayer'
 import { translations } from './i18n/translations'
+import { BoardPage } from './pages/BoardPage'
 import { PodcastsPage } from './pages/PodcastsPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { ReadingPage } from './pages/ReadingPage'
@@ -37,7 +38,7 @@ import type {
 import './index.css'
 
 const AdminPage = lazy(() => import('./admin/pages/AdminProductionPage'))
-type View = 'podcasts' | 'vocabulary' | 'reading' | 'profile' | 'admin'
+type View = 'podcasts' | 'vocabulary' | 'reading' | 'board' | 'profile' | 'admin'
 
 declare global {
   interface Window {
@@ -371,7 +372,7 @@ export default function App() {
         body: t.onboardingStep2Body,
       },
       {
-        icon: <Coins size={38} />,
+        icon: <BookOpenText size={38} />,
         title: t.onboardingStep3Title,
         body: t.onboardingStep3Body,
       },
@@ -471,6 +472,14 @@ export default function App() {
           </button>
           <button
             type="button"
+            className={view === 'board' ? 'active' : ''}
+            onClick={() => setView('board')}
+          >
+            <PenTool size={19} />
+            {t.navBoard}
+          </button>
+          <button
+            type="button"
             className={view === 'profile' ? 'active' : ''}
             onClick={() => setView('profile')}
           >
@@ -494,7 +503,6 @@ export default function App() {
             progress={progress}
             user={user}
             t={t}
-            onOpenReading={() => setView('reading')}
           />
         )}
         {view === 'reading' && (
@@ -506,10 +514,10 @@ export default function App() {
             onReadingCompleted={handleReadingCompleted}
           />
         )}
+        {view === 'board' && <BoardPage user={user} t={t} />}
         {view === 'profile' && (
           <ProfilePage
             user={user}
-            coins={progress.coins}
             language={language}
             darkMode={darkMode}
             t={t}
@@ -546,6 +554,14 @@ export default function App() {
         >
           <BookOpenText size={21} />
           <span>{t.navReading}</span>
+        </button>
+        <button
+          type="button"
+          className={view === 'board' ? 'active' : ''}
+          onClick={() => setView('board')}
+        >
+          <PenTool size={21} />
+          <span>{t.navBoard}</span>
         </button>
         <button
           type="button"

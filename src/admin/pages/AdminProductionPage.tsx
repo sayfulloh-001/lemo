@@ -496,8 +496,7 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
                             <b>{u.name}</b>
                             <small>{u.email}</small>
                             <p>
-                              Kun {u.unlockedDay} • {u.coins} coin • Oxirgi kirish:{' '}
-                              {u.lastActiveDate || '—'}
+                              Kun {u.unlockedDay} • Oxirgi kirish: {u.lastActiveDate || '—'}
                             </p>
                           </div>
                         </div>

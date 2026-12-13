@@ -1071,7 +1071,7 @@ em {
   }
 }
 
-/* Bottom Navigation (Instagram-style 4 tabs) */
+/* Bottom Navigation (5 tabs) */
 .bottom-nav {
   position: fixed;
   z-index: 20;
@@ -1085,7 +1085,7 @@ em {
   backdrop-filter: blur(16px);
   box-shadow: 0 14px 36px rgba(64, 60, 52, 0.14);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 6px;
 }
 
@@ -2413,6 +2413,426 @@ em {
 
 .reader-footer-cta .primary-button.is-completed {
   background: var(--green);
+}
+
+/* Modern Interactive Doska (Whiteboard + Notes) */
+.doska-page {
+  max-width: 1080px;
+}
+
+.doska-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.doska-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doska-save-btn {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doska-export-btn {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doska-saved-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #edf3e7;
+  color: #4f6646;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.dark .doska-saved-toast {
+  background: rgba(111, 128, 104, 0.25);
+  color: #bbf7d0;
+}
+
+.doska-tabs-row {
+  margin-bottom: 10px;
+}
+
+.doska-tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.doska-tab-chip {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+
+.doska-tab-chip.active {
+  border-color: var(--coral);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.doska-tab-chip > button:first-child {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.doska-tab-input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  width: 96px;
+}
+
+.doska-tab-del {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.doska-tab-add {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.doska-toolbar {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.doska-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.doska-tool-btn {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--cream);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.doska-tool-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.doska-colors {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px;
+}
+
+.doska-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  padding: 0;
+}
+
+.doska-color-dot.active {
+  transform: scale(1.18);
+  border-color: var(--coral);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.doska-sizes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.doska-size-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.doska-size-btn i {
+  display: block;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.doska-size-btn.active {
+  border-color: var(--coral);
+  background: rgba(237, 128, 109, 0.14);
+}
+
+.doska-surface-pills {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.doska-surface-pills button {
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.doska-surface-pills button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.doska-icon-action {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.doska-icon-action:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.doska-icon-action.danger {
+  color: #cf6352;
+}
+
+.doska-stage-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 22px;
+  border: 2px solid var(--border);
+  box-shadow: 0 18px 42px rgba(41, 39, 42, 0.08);
+}
+
+.doska-stage {
+  position: relative;
+  width: 100%;
+  min-width: 560px;
+  aspect-ratio: 1200 / 760;
+  overflow: hidden;
+}
+
+.doska-stage.surface-white {
+  background-color: #ffffff;
+  background-image: radial-gradient(#d8d4cb 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.doska-stage.surface-chalk {
+  background-color: #1b4332;
+  border-color: #8d6e4e;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25), 0 18px 42px rgba(0, 0, 0, 0.14);
+}
+
+.doska-stage.surface-dark {
+  background-color: #15171c;
+  background-image: radial-gradient(#2d313c 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  border-color: #2f333d;
+}
+
+.doska-stage.surface-grid {
+  background-color: #fffef9;
+  background-image:
+    linear-gradient(to right, #e8e5dc 1px, transparent 1px),
+    linear-gradient(to bottom, #e8e5dc 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.doska-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.doska-stage.tool-pen .doska-canvas,
+.doska-stage.tool-marker .doska-canvas,
+.doska-stage.tool-eraser .doska-canvas {
+  cursor: crosshair;
+}
+
+.doska-stage.tool-text .doska-canvas,
+.doska-stage.tool-sticky .doska-canvas {
+  cursor: text;
+}
+
+.doska-notes-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.doska-note {
+  position: absolute;
+  pointer-events: auto;
+  min-width: 120px;
+  max-width: 280px;
+  border-radius: 14px;
+  padding: 8px 10px;
+  cursor: grab;
+  user-select: none;
+}
+
+.doska-note.text {
+  background: transparent;
+  border: 1px dashed transparent;
+}
+
+.doska-note.text:hover,
+.doska-note.text.editing {
+  border-color: rgba(237, 128, 109, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.doska-note.sticky {
+  min-width: 165px;
+  min-height: 92px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.doska-note-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+.doska-note:hover .doska-note-controls,
+.doska-note.editing .doska-note-controls {
+  opacity: 1;
+}
+
+.doska-note-controls button {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.12);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.doska-note-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.doska-note textarea {
+  width: 100%;
+  min-width: 150px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  resize: both;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.doska-cache-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
 }
 
 .modal-close {

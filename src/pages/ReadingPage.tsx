@@ -4,7 +4,6 @@ import {
   BookOpenText,
   Check,
   Clock3,
-  Coins,
   FileText,
   Search,
   Sparkles,
@@ -161,10 +160,6 @@ export function ReadingPage({
       <header className="topbar">
         <div className="mini-logo">LEMO</div>
         <div className="top-actions">
-          <span className="coin-button">
-            <Coins size={17} />
-            <b>{progress.coins}</b>
-          </span>
           {user.picture ? (
             <img className="avatar-image" src={user.picture} alt={firstName} />
           ) : (

@@ -5,6 +5,7 @@ export const EMPTY_PROGRESS: UserProgress = {
   coins: 0,
   unlockedDay: 1,
   completedEpisodes: [],
+  completedReadings: [],
   activeEpisodeId: null,
   activeStage: 'idle',
   learnedWords: [],
@@ -18,17 +19,5 @@ export async function saveLessonStage(
   return apiClient.post<{ user: GoogleProfile; progress: UserProgress }>('/api/progress/lesson-stage', {
     episodeId,
     stage,
-  })
-}
-
-export async function awardGameReward(
-  gameId: string,
-  score: number,
-  total: number,
-): Promise<{ coins: number; awarded: number }> {
-  return apiClient.post<{ coins: number; awarded: number }>('/api/progress/game-reward', {
-    gameId,
-    score,
-    total,
   })
 }

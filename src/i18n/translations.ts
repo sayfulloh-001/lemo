@@ -21,6 +21,7 @@ export type TranslationKeys = {
   navTests: string
   navVocabulary: string
   navReading: string
+  navBoard: string
   navProfile: string
   greeting: string
   daysUnit: string
@@ -100,6 +101,30 @@ export type TranslationKeys = {
   readingTotalCount: string
   readingReadCount: string
   readingSavedWordsCount: string
+  boardTag: string
+  boardTitle: string
+  boardSubtitle: string
+  boardNewBtn: string
+  boardDefaultName: string
+  boardToolMove: string
+  boardToolPen: string
+  boardToolMarker: string
+  boardToolText: string
+  boardToolSticky: string
+  boardToolEraser: string
+  boardUndo: string
+  boardRedo: string
+  boardClear: string
+  boardSaveBtn: string
+  boardSavedNotice: string
+  boardDownloadBtn: string
+  boardSurfaceWhite: string
+  boardSurfaceChalk: string
+  boardSurfaceDark: string
+  boardSurfaceGrid: string
+  boardTextPlaceholder: string
+  boardConfirmClear: string
+  boardCacheHint: string
   profileTag: string
   profileTitle: string
   profileReadOnlyNote: string
@@ -119,7 +144,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30 kunlik o‘yinli podkast',
     authHeadline: 'Har kuni bir oz yaxshiroq.',
     authSubtitle:
-      'Ertalab 08:00 va kechqurun 20:00 da ochiladigan audio podkastlar, jonli matn kuzatuvi, so‘z yodlash va Reading maqolalari.',
+      'Ertalab 08:00 va kechqurun 20:00 da ochiladigan audio podkastlar, jonli matn kuzatuvi, so‘z yodlash, Reading va zamonaviy Doska.',
     authPrompt: 'Davom etish uchun Google hisobingiz bilan kiring',
     authLegal: 'Kirish orqali foydalanish shartlari va maxfiylik siyosatiga rozilik bildirasiz.',
     authConfigMissing: 'Google Client ID sozlanmagan. .env faylini tekshiring.',
@@ -130,15 +155,16 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: '5..1 sanoq, tezlik va so‘z yodlash',
     onboardingStep2Body:
       'Dars 5 dan 0 gacha sanab boshlanadi: audio matn bilan 1× → 1.5× → 2× → 2.5× tezlikda qo‘yiladi. Keyin so‘zlarni «Yodladim» qilasiz va dars 1× tezlikda qayta eshitiladi.',
-    onboardingStep3Title: 'Reading bilan o‘qing va xotirada saqlang',
+    onboardingStep3Title: 'Reading va zamonaviy Doska',
     onboardingStep3Body:
-      'Reading bo‘limida turli shriftlarda matnlarni o‘qing, audio talaffuzni tinglang va muhim so‘zlarni yodda saqlab qoling.',
+      'Reading bo‘limida turli shriftlarda matnlarni o‘qing, Doska bo‘limida esa qoidalar va yangi so‘zlarni yozib telefoningiz xotirasiga saqlab qo‘ying.',
     onboardingNext: 'Keyingisi',
     onboardingStart: 'Boshlash',
     navPodcasts: 'Podkastlar',
     navTests: 'Testlar',
     navVocabulary: 'So‘zlar',
     navReading: 'Reading',
+    navBoard: 'Doska',
     navProfile: 'Profil',
     greeting: 'Xush kelibsiz',
     daysUnit: 'kun',
@@ -180,7 +206,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMarkedWord: 'Yodladim',
     vocabAllMemorized: 'Barchasini yodladim → 1× qayta tinglash',
     finalReplayHint: 'Yodlangan so‘zlarni mustahkamlash uchun darsni 1× tezlikda qayta tinglang.',
-    lessonCompletedCoin: 'Tabriklaymiz! +1 coin qo‘shildi',
+    lessonCompletedCoin: 'Tabriklaymiz! Dars yakunlandi',
     testsTag: 'BILIM SINOVI',
     testsTitle: 'Testlar',
     testsEmpty: 'Hozircha admin tomonidan test qo‘shilmagan.',
@@ -193,7 +219,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabSearch: 'So‘z qidirish...',
     vocabTotalWords: 'Yodlangan',
     vocabMemorized: 'Darslar',
-    vocabLessonsDone: 'Coinlar',
+    vocabLessonsDone: 'Reading',
     vocabEmpty: 'Podkastlarni tinglab so‘zlarni yodlaganingizda, ular shu yerda saqlanadi.',
     readingTag: 'READING KUTUBXONA',
     readingTitle: 'Reading',
@@ -220,6 +246,30 @@ export const translations: Record<Language, TranslationKeys> = {
     readingTotalCount: 'Matnlar',
     readingReadCount: 'O‘qilgan',
     readingSavedWordsCount: 'So‘zlarim',
+    boardTag: 'ZAMONAVIY INTERAKTIV DOSKA',
+    boardTitle: 'Doska',
+    boardSubtitle: 'Chizing, matn va eslatmalar yozing — qurilma keshida saqlanadi',
+    boardNewBtn: 'Yangi doska',
+    boardDefaultName: 'Doska',
+    boardToolMove: 'Siljitish',
+    boardToolPen: 'Qalam',
+    boardToolMarker: 'Marker',
+    boardToolText: 'Matn',
+    boardToolSticky: 'Stiker',
+    boardToolEraser: 'O‘chirg‘ich',
+    boardUndo: 'Ortga',
+    boardRedo: 'Oldinga',
+    boardClear: 'Tozalash',
+    boardSaveBtn: 'Saqlash',
+    boardSavedNotice: 'Qurilmangiz xotirasiga saqlandi',
+    boardDownloadBtn: 'PNG yuklash',
+    boardSurfaceWhite: 'Oq',
+    boardSurfaceChalk: 'Yashil',
+    boardSurfaceDark: 'Qora',
+    boardSurfaceGrid: 'Katak',
+    boardTextPlaceholder: 'Matn yozing...',
+    boardConfirmClear: 'Doskadagi barcha yozuvlar tozalansinmi?',
+    boardCacheHint: 'Avto-saqlash yoqilgan • Qurilma keshida saqlanadi',
     profileTag: 'GOOGLE PROFIL',
     profileTitle: 'Profil',
     profileReadOnlyNote: 'Profil ma’lumotlari Google’dan olingan va tahrirlanmaydi.',
@@ -237,7 +287,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30-дневный игровой подкаст',
     authHeadline: 'Каждый день немного лучше.',
     authSubtitle:
-      'Утренние (08:00) и вечерние (20:00) аудио-подкасты с текстом, автоматическое ускорение, запоминание слов и Reading.',
+      'Утренние (08:00) и вечерние (20:00) аудио-подкасты с текстом, автоматическое ускорение, запоминание слов, Reading и Доска.',
     authPrompt: 'Войдите через Google аккаунт для начала',
     authLegal: 'Продолжая, вы принимаете условия использования и политику конфиденциальности.',
     authConfigMissing: 'Google Client ID не настроен. Проверьте файл .env.',
@@ -248,15 +298,16 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: 'Отсчёт 5..1, скорость и слова',
     onboardingStep2Body:
       'Урок начинается с отсчёта от 5 до 0: аудио с текстом звучит на 1× → 1.5× → 2× → 2.5×. Затем вы учите слова и снова слушаете на 1×.',
-    onboardingStep3Title: 'Читайте тексты в Reading',
+    onboardingStep3Title: 'Reading и современная Доска',
     onboardingStep3Body:
-      'Выбирайте удобный шрифт в разделе Reading, слушайте озвучку и сохраняйте ключевые слова в память.',
+      'Читайте тексты в Reading и делайте заметки, рисунки и конспекты на Доске — всё сохраняется прямо в памяти устройства.',
     onboardingNext: 'Далее',
     onboardingStart: 'Начать',
     navPodcasts: 'Подкасты',
     navTests: 'Тесты',
     navVocabulary: 'Словарь',
     navReading: 'Reading',
+    navBoard: 'Доска',
     navProfile: 'Профиль',
     greeting: 'Привет',
     daysUnit: 'дней',
@@ -298,7 +349,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMarkedWord: 'Выучено',
     vocabAllMemorized: 'Всё выучено → повтор 1×',
     finalReplayHint: 'Прослушайте урок ещё раз на скорости 1× для закрепления новых слов.',
-    lessonCompletedCoin: 'Поздравляем! Начислен +1 коин',
+    lessonCompletedCoin: 'Поздравляем! Урок завершён',
     testsTag: 'ПРОВЕРКА ЗНАНИЙ',
     testsTitle: 'Тесты',
     testsEmpty: 'Администратор пока не добавил тесты.',
@@ -311,7 +362,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabSearch: 'Поиск слова...',
     vocabTotalWords: 'Выучено',
     vocabMemorized: 'Уроков',
-    vocabLessonsDone: 'Коины',
+    vocabLessonsDone: 'Reading',
     vocabEmpty: 'После изучения слов в подкастах они появятся здесь.',
     readingTag: 'БИБЛИОТЕКА READING',
     readingTitle: 'Reading',
@@ -338,6 +389,30 @@ export const translations: Record<Language, TranslationKeys> = {
     readingTotalCount: 'Текстов',
     readingReadCount: 'Прочитано',
     readingSavedWordsCount: 'Слов',
+    boardTag: 'ИНТЕРАКТИВНАЯ ДОСКА',
+    boardTitle: 'Доска',
+    boardSubtitle: 'Рисуйте, пишите тексты и заметки — сохраняется в кэше устройства',
+    boardNewBtn: 'Новая доска',
+    boardDefaultName: 'Доска',
+    boardToolMove: 'Двигать',
+    boardToolPen: 'Ручка',
+    boardToolMarker: 'Маркер',
+    boardToolText: 'Текст',
+    boardToolSticky: 'Стикер',
+    boardToolEraser: 'Ластик',
+    boardUndo: 'Назад',
+    boardRedo: 'Вперёд',
+    boardClear: 'Очистить',
+    boardSaveBtn: 'Сохранить',
+    boardSavedNotice: 'Сохранено в кэш вашего устройства',
+    boardDownloadBtn: 'Скачать PNG',
+    boardSurfaceWhite: 'Белая',
+    boardSurfaceChalk: 'Зелёная',
+    boardSurfaceDark: 'Тёмная',
+    boardSurfaceGrid: 'Клетка',
+    boardTextPlaceholder: 'Введите текст...',
+    boardConfirmClear: 'Очистить всю доску?',
+    boardCacheHint: 'Автосохранение включено • Хранится на устройстве',
     profileTag: 'GOOGLE ПРОФИЛЬ',
     profileTitle: 'Профиль',
     profileReadOnlyNote: 'Данные профиля получены из Google и не подлежат изменению.',
@@ -355,7 +430,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30-day gamified podcast',
     authHeadline: 'A little better every day.',
     authSubtitle:
-      'Morning (08:00) and evening (20:00) audio podcasts with live text tracking, automatic speed stages, word mastery, and Reading.',
+      'Morning (08:00) and evening (20:00) audio podcasts with live text tracking, automatic speed stages, word mastery, Reading, and Whiteboard.',
     authPrompt: 'Sign in with your Google account to begin',
     authLegal: 'By continuing you agree to our Terms of Use and Privacy Policy.',
     authConfigMissing: 'Google Client ID is not configured. Check your .env file.',
@@ -366,15 +441,16 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: '5..1 countdown, speed & words',
     onboardingStep2Body:
       'Each lesson counts down 5 to 0, then plays audio with text at 1× → 1.5× → 2× → 2.5×. After memorizing words, replay at 1×.',
-    onboardingStep3Title: 'Read & remember in Reading',
+    onboardingStep3Title: 'Reading & Modern Whiteboard',
     onboardingStep3Body:
-      'Explore Reading passages in comfortable fonts, listen to audio narration, and save key vocabulary straight into memory.',
+      'Read curated passages in Reading, and write notes, sketches, and rules on your Whiteboard saved right to your device cache.',
     onboardingNext: 'Next',
     onboardingStart: 'Start journey',
     navPodcasts: 'Podcasts',
     navTests: 'Tests',
     navVocabulary: 'Vocabulary',
     navReading: 'Reading',
+    navBoard: 'Board',
     navProfile: 'Profile',
     greeting: 'Welcome back',
     daysUnit: 'days',
@@ -416,7 +492,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMarkedWord: 'Memorized',
     vocabAllMemorized: 'All memorized → 1× replay',
     finalReplayHint: 'Listen one final time at 1× speed to reinforce the words you learned.',
-    lessonCompletedCoin: 'Well done! +1 coin added',
+    lessonCompletedCoin: 'Well done! Lesson completed',
     testsTag: 'KNOWLEDGE CHECK',
     testsTitle: 'Tests',
     testsEmpty: 'No tests have been published by the admin yet.',
@@ -429,7 +505,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabSearch: 'Search words...',
     vocabTotalWords: 'Memorized',
     vocabMemorized: 'Lessons',
-    vocabLessonsDone: 'Coins',
+    vocabLessonsDone: 'Readings',
     vocabEmpty: 'Words you memorize after finishing podcasts will appear here.',
     readingTag: 'READING LIBRARY',
     readingTitle: 'Reading',
@@ -456,6 +532,30 @@ export const translations: Record<Language, TranslationKeys> = {
     readingTotalCount: 'Passages',
     readingReadCount: 'Read',
     readingSavedWordsCount: 'Words',
+    boardTag: 'MODERN WHITEBOARD',
+    boardTitle: 'Board',
+    boardSubtitle: 'Draw, write notes and stickies — saved locally in device cache',
+    boardNewBtn: 'New board',
+    boardDefaultName: 'Board',
+    boardToolMove: 'Move',
+    boardToolPen: 'Pen',
+    boardToolMarker: 'Marker',
+    boardToolText: 'Text',
+    boardToolSticky: 'Sticky',
+    boardToolEraser: 'Eraser',
+    boardUndo: 'Undo',
+    boardRedo: 'Redo',
+    boardClear: 'Clear',
+    boardSaveBtn: 'Save',
+    boardSavedNotice: 'Saved to device cache',
+    boardDownloadBtn: 'Export PNG',
+    boardSurfaceWhite: 'White',
+    boardSurfaceChalk: 'Green',
+    boardSurfaceDark: 'Dark',
+    boardSurfaceGrid: 'Grid',
+    boardTextPlaceholder: 'Write text...',
+    boardConfirmClear: 'Clear everything on this board?',
+    boardCacheHint: 'Auto-save active • Stored in device cache',
     profileTag: 'GOOGLE PROFILE',
     profileTitle: 'Profile',
     profileReadOnlyNote: 'Profile details come from Google and cannot be edited.',
@@ -473,7 +573,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30 günlük oyunlu podcast',
     authHeadline: 'Her gün biraz daha iyi.',
     authSubtitle:
-      'Sabah 08:00 ve akşam 20:00 sesli dersleri, canlı metin takibi, otomatik hız aşamaları, kelime ezberleme ve Reading.',
+      'Sabah 08:00 ve akşam 20:00 sesli dersleri, canlı metin takibi, kelime ezberleme, Reading ve modern Yazı Tahtası.',
     authPrompt: 'Başlamak için Google hesabınızla giriş yapın',
     authLegal: 'Devam ederek Kullanım Şartları ve Gizlilik Politikasını kabul etmiş olursunuz.',
     authConfigMissing: 'Google Client ID ayarlanmamış. .env dosyasını kontrol edin.',
@@ -484,15 +584,16 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: '5..1 geri sayım, hız ve kelimeler',
     onboardingStep2Body:
       'Ders 5’ten 0’a sayarak başlar: ses ve metin 1× → 1.5× → 2× → 2.5× hızında oynar. Kelimeleri ezberledikten sonra 1× hızında tekrar dinlersiniz.',
-    onboardingStep3Title: 'Reading ile okuyun ve hatırlayın',
+    onboardingStep3Title: 'Reading ve Modern Tahta',
     onboardingStep3Body:
-      'Reading bölümünde farklı yazı tipleriyle metinleri okuyun, seslendirmeyi dinleyin ve önemli kelimeleri hafızanıza kaydedin.',
+      'Reading bölümünde metinler okuyun, Tahta bölümünde ise notlar ve çizimler oluşturup cihazınızın önbelleğine kaydedin.',
     onboardingNext: 'İleri',
     onboardingStart: 'Başla',
     navPodcasts: 'Podcastler',
     navTests: 'Testler',
     navVocabulary: 'Kelimeler',
     navReading: 'Reading',
+    navBoard: 'Tahta',
     navProfile: 'Profil',
     greeting: 'Hoş geldiniz',
     daysUnit: 'gün',
@@ -534,7 +635,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMarkedWord: 'Ezberledim',
     vocabAllMemorized: 'Hepsini ezberledim → 1× tekrar',
     finalReplayHint: 'Öğrendiğiniz kelimeleri pekiştirmek için dersi son kez 1× hızında dinleyin.',
-    lessonCompletedCoin: 'Tebrikler! +1 coin eklendi',
+    lessonCompletedCoin: 'Tebrikler! Ders tamamlandı',
     testsTag: 'BİLGİ TESTİ',
     testsTitle: 'Testler',
     testsEmpty: 'Yönetici tarafından henüz test eklenmedi.',
@@ -547,7 +648,7 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabSearch: 'Kelime ara...',
     vocabTotalWords: 'Ezberlenen',
     vocabMemorized: 'Dersler',
-    vocabLessonsDone: 'Coinler',
+    vocabLessonsDone: 'Reading',
     vocabEmpty: 'Podcastlerden ezberlediğiniz kelimeler burada birikir.',
     readingTag: 'READING KÜTÜPHANESİ',
     readingTitle: 'Reading',
@@ -574,6 +675,30 @@ export const translations: Record<Language, TranslationKeys> = {
     readingTotalCount: 'Metin',
     readingReadCount: 'Okunan',
     readingSavedWordsCount: 'Kelimeler',
+    boardTag: 'İNTERAKTİF YAZI TAHTASI',
+    boardTitle: 'Tahta',
+    boardSubtitle: 'Çizin, metin ve not yazın — cihaz önbelleğine kaydedilir',
+    boardNewBtn: 'Yeni tahta',
+    boardDefaultName: 'Tahta',
+    boardToolMove: 'Taşı',
+    boardToolPen: 'Kalem',
+    boardToolMarker: 'Fosforlu',
+    boardToolText: 'Metin',
+    boardToolSticky: 'Not',
+    boardToolEraser: 'Silgi',
+    boardUndo: 'Geri',
+    boardRedo: 'İleri',
+    boardClear: 'Temizle',
+    boardSaveBtn: 'Kaydet',
+    boardSavedNotice: 'Cihaz önbelleğine kaydedildi',
+    boardDownloadBtn: 'PNG İndir',
+    boardSurfaceWhite: 'Beyaz',
+    boardSurfaceChalk: 'Yeşil',
+    boardSurfaceDark: 'Koyu',
+    boardSurfaceGrid: 'Kareli',
+    boardTextPlaceholder: 'Metin yazın...',
+    boardConfirmClear: 'Tahtadaki tüm içerik silinsin mi?',
+    boardCacheHint: 'Otomatik kayıt aktif • Cihaz önbelleğinde saklanır',
     profileTag: 'GOOGLE PROFİLİ',
     profileTitle: 'Profil',
     profileReadOnlyNote: 'Profil bilgileri Google üzerinden alınır ve düzenlenemez.',

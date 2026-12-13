@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Check, Coins, Search } from 'lucide-react'
+import { Check, Search } from 'lucide-react'
 import type { TranslationKeys } from '../i18n/translations'
 import type { GoogleProfile, UserProgress } from '../types/models'
 
@@ -7,12 +7,10 @@ export function VocabularyPage({
   progress,
   user,
   t,
-  onOpenReading,
 }: {
   progress: UserProgress
   user: GoogleProfile
   t: TranslationKeys
-  onOpenReading: () => void
 }) {
   const [query, setQuery] = useState('')
   const firstName = user.name.split(' ')[0] || 'L'
@@ -32,10 +30,6 @@ export function VocabularyPage({
       <header className="topbar">
         <div className="mini-logo">LEMO</div>
         <div className="top-actions">
-          <button type="button" className="coin-button" onClick={onOpenReading}>
-            <Coins size={17} />
-            <b>{progress.coins}</b>
-          </button>
           {user.picture ? (
             <img className="avatar-image" src={user.picture} alt={firstName} />
           ) : (
@@ -61,7 +55,7 @@ export function VocabularyPage({
           <span>{t.vocabMemorized}</span>
         </div>
         <div>
-          <b>{progress.coins}</b>
+          <b>{progress.completedReadings?.length || 0}</b>
           <span>{t.vocabLessonsDone}</span>
         </div>
       </div>

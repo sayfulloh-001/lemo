@@ -1,11 +1,10 @@
-import { BookOpen, Coins, Languages, LogOut, Moon, Settings, Sun } from 'lucide-react'
+import { BookOpen, Languages, LogOut, Moon, Settings, Sun } from 'lucide-react'
 import type { TranslationKeys } from '../i18n/translations'
 import { isAdminUser } from '../services/authService'
 import type { GoogleProfile, Language } from '../types/models'
 
 export function ProfilePage({
   user,
-  coins,
   language,
   darkMode,
   t,
@@ -16,7 +15,6 @@ export function ProfilePage({
   onLogout,
 }: {
   user: GoogleProfile
-  coins: number
   language: Language
   darkMode: boolean
   t: TranslationKeys
@@ -32,10 +30,6 @@ export function ProfilePage({
     <div className="page">
       <header className="topbar">
         <div className="mini-logo">LEMO</div>
-        <span className="coin-button">
-          <Coins size={17} />
-          <b>{coins}</b>
-        </span>
       </header>
 
       <div className="profile-hero">
