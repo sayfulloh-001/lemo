@@ -9,6 +9,7 @@ import authRoutes from './routes/auth.js'
 import episodeRoutes from './routes/episodes.js'
 import giftRoutes from './routes/gifts.js'
 import progressRoutes from './routes/progress.js'
+import readingRoutes from './routes/readings.js'
 import testRoutes from './routes/tests.js'
 import { createRateLimiter, securityHeaders } from './services/security.js'
 
@@ -45,6 +46,7 @@ app.use('/api/episodes', episodeRoutes)
 app.use('/api/tests', testRoutes)
 app.use('/api/gifts', giftRoutes)
 app.use('/api/progress', progressRoutes)
+app.use('/api/readings', readingRoutes)
 app.use('/api/admin', adminRoutes)
 
 if (!config.isVercel && fs.existsSync(distDir)) {

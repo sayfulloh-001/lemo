@@ -7,12 +7,12 @@ export function VocabularyPage({
   progress,
   user,
   t,
-  onOpenGames,
+  onOpenReading,
 }: {
   progress: UserProgress
   user: GoogleProfile
   t: TranslationKeys
-  onOpenGames: () => void
+  onOpenReading: () => void
 }) {
   const [query, setQuery] = useState('')
   const firstName = user.name.split(' ')[0] || 'L'
@@ -32,7 +32,7 @@ export function VocabularyPage({
       <header className="topbar">
         <div className="mini-logo">LEMO</div>
         <div className="top-actions">
-          <button type="button" className="coin-button" onClick={onOpenGames}>
+          <button type="button" className="coin-button" onClick={onOpenReading}>
             <Coins size={17} />
             <b>{progress.coins}</b>
           </button>

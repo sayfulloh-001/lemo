@@ -9,8 +9,8 @@ Gamified 30+ day English podcast & vocabulary learning web application built wit
 - **Automated Speed-Stage Video Player**: Enforced automatic progression (`1× → 1.5× → 2× → 2.5×`), mandatory vocabulary memorization (`Yodladim`), and a final `1×` replay before awarding `+1 coin`.
 - **Content Protection**: Dynamic user-email watermark, blocked context menu, seek-ahead lock, and tab-blur/PrintScreen deterrent (`useScreenShield`). Native mobile screenshot blocking (`FLAG_SECURE`) can be added when packaging with Capacitor.
 - **4 Languages & Light/Dark Themes**: Full UI support for Uzbek (`UZ`), Russian (`RU`), English (`EN`), and Turkish (`TR`), plus Day/Night theme toggle.
-- **Vocabulary, 5 Reinforcement Games & Read-Only Profile**: Saved memorized words with pronunciation, 5 interactive vocabulary games (Translation Quiz, Memory Match, Word Builder, Speed Blitz, Audio Pick) that award `+1 coin`, and immutable Google profile.
-- **Admin Panel (`sayfulloh822@gmail.com`)**: Daily & total user analytics, dynamic day/episode CRUD (supports Day 31+, replacing/deleting any day), audio/video & vocabulary management.
+- **Vocabulary, Reading Library & Read-Only Profile**: Saved memorized words with pronunciation, curated Reading cards with word counts, 4 selectable fonts (`Serif`, `Sans`, `Rounded`, `Mono`), read-aloud audio, highlighted key words, and immutable Google profile.
+- **Admin Panel (`sayfulloh822@gmail.com`)**: Daily & total user analytics, dynamic day/episode CRUD (supports Day 31+, replacing/deleting any day), Reading article CRUD with live word count, audio/video & vocabulary management.
 
 ## Setup & Run Locally
 

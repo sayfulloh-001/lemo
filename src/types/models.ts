@@ -69,10 +69,26 @@ export type TestAttempt = {
   isCorrect: boolean
 }
 
+export type ReadingFont = 'serif' | 'sans' | 'rounded' | 'mono'
+
+export type ReadingItem = {
+  id: string
+  title: string
+  summary: string
+  level: CourseLevel
+  content: string
+  wordCount: number
+  readingMinutes: number
+  defaultFont?: ReadingFont
+  vocabulary: VocabularyItem[]
+  createdAt?: string
+}
+
 export type UserProgress = {
   coins: number
   unlockedDay: number
   completedEpisodes: CompletedEpisode[]
+  completedReadings?: string[]
   activeEpisodeId: string | null
   activeStage: LessonStage
   learnedWords: LearnedWord[]

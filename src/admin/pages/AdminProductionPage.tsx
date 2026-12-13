@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeft,
+  BookOpenText,
   Edit3,
   Headphones,
   Plus,
@@ -18,14 +19,21 @@ import {
   upsertEpisode,
 } from '../../services/episodeService'
 import {
+  deleteReading,
+  listReadings,
+  upsertReading,
+} from '../../services/readingService'
+import {
   COURSE_LEVELS,
   type AdminAnalytics,
   type CourseLevel,
   type Episode,
+  type ReadingFont,
+  type ReadingItem,
   type VocabularyItem,
 } from '../../types/models'
 
-type AdminTab = 'podcasts' | 'users'
+type AdminTab = 'podcasts' | 'reading' | 'users'
 
 function buildEpisodeId(level: CourseLevel, day: number, period: Episode['period']) {
   return level === 'A1' ? `day-${day}-${period}` : `${level.toLowerCase()}-day-${day}-${period}`
@@ -34,6 +42,7 @@ function buildEpisodeId(level: CourseLevel, day: number, period: Episode['period
 export default function AdminProductionPage({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState<AdminTab>('podcasts')
   const [episodes, setEpisodes] = useState<Episode[]>([])
+  const [readings, setReadings] = useState<ReadingItem[]>([])
   const [analytics, setAnalytics] = useState<AdminAnalytics>({
     totalUsers: 0,
     activeToday: 0,
@@ -46,17 +55,20 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
   const [levelFilter, setLevelFilter] = useState<'ALL' | CourseLevel>('ALL')
   const [period, setPeriod] = useState<'all' | 'morning' | 'evening'>('all')
   const [editingEpisode, setEditingEpisode] = useState<Episode | null>(null)
+  const [editingReading, setEditingReading] = useState<Partial<ReadingItem> | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   const reloadAll = useCallback(async () => {
     setError('')
     try {
-      const [epList, statsData] = await Promise.all([
+      const [epList, readingList, statsData] = await Promise.all([
         listEpisodes(),
+        listReadings(),
         fetchAdminAnalytics(),
       ])
       setEpisodes(epList)
+      setReadings(readingList)
       setAnalytics(statsData)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Admin ma’lumotlarini yuklab bo‘lmadi')
@@ -69,12 +81,14 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
     let active = true
     void (async () => {
       try {
-        const [epList, statsData] = await Promise.all([
+        const [epList, readingList, statsData] = await Promise.all([
           listEpisodes(),
+          listReadings(),
           fetchAdminAnalytics(),
         ])
         if (!active) return
         setEpisodes(epList)
+        setReadings(readingList)
         setAnalytics(statsData)
       } catch (caught) {
         if (!active) return
@@ -163,6 +177,28 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
     }
   }
 
+  const handleSaveReading = async (draft: Partial<ReadingItem>) => {
+    setError('')
+    try {
+      await upsertReading(draft)
+      setEditingReading(null)
+      await reloadAll()
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Reading saqlanmadi')
+    }
+  }
+
+  const handleDeleteReading = async (reading: ReadingItem) => {
+    if (!window.confirm(`${reading.title} o‘chirilsinmi?`)) return
+    setError('')
+    try {
+      await deleteReading(reading.id)
+      await reloadAll()
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Reading o‘chirilmadi')
+    }
+  }
+
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
@@ -179,6 +215,13 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             onClick={() => setTab('podcasts')}
           >
             <Headphones size={17} /> Podkastlar
+          </button>
+          <button
+            type="button"
+            className={tab === 'reading' ? 'active' : ''}
+            onClick={() => setTab('reading')}
+          >
+            <BookOpenText size={17} /> Reading ({readings.length})
           </button>
           <button
             type="button"
@@ -201,6 +244,13 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             onClick={() => setTab('podcasts')}
           >
             Podkastlar
+          </button>
+          <button
+            type="button"
+            className={tab === 'reading' ? 'active' : ''}
+            onClick={() => setTab('reading')}
+          >
+            Reading ({readings.length})
           </button>
           <button
             type="button"
@@ -354,6 +404,76 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
               </>
             )}
 
+            {tab === 'reading' && (
+              <>
+                <header className="admin-header">
+                  <div>
+                    <span>READING BOSHQARUVI</span>
+                    <h1>Reading matnlari ({readings.length})</h1>
+                  </div>
+                  <button
+                    type="button"
+                    className="admin-add"
+                    onClick={() =>
+                      setEditingReading({
+                        title: '',
+                        summary: '',
+                        level: 'A1',
+                        defaultFont: 'serif',
+                        content: '',
+                        vocabulary: [],
+                      })
+                    }
+                  >
+                    <Plus size={18} /> Yangi reading
+                  </button>
+                </header>
+
+                <section className="admin-table-card">
+                  {readings.length === 0 ? (
+                    <p style={{ color: '#888', fontSize: 13 }}>
+                      Hozircha reading matnlari qo‘shilmagan.
+                    </p>
+                  ) : (
+                    <div className="admin-list-stack">
+                      {readings.map((item) => (
+                        <div className="admin-item-card" key={item.id}>
+                          <div>
+                            <div className="day-level-cell" style={{ marginBottom: 4 }}>
+                              <em className="level-chip">{item.level}</em>
+                              <b>{item.title}</b>
+                            </div>
+                            <small>{item.summary}</small>
+                            <p>
+                              <strong>{item.wordCount} ta so‘z</strong> • {item.readingMinutes}{' '}
+                              daqiqa • shrift: {item.defaultFont || 'serif'} •{' '}
+                              {item.vocabulary.length} ta kalit so‘z
+                            </p>
+                          </div>
+                          <div className="row-actions">
+                            <button
+                              type="button"
+                              title="Tahrirlash"
+                              onClick={() => setEditingReading(item)}
+                            >
+                              <Edit3 size={15} />
+                            </button>
+                            <button
+                              type="button"
+                              title="O‘chirish"
+                              onClick={() => void handleDeleteReading(item)}
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
+
             {tab === 'users' && (
               <>
                 <header className="admin-header">
@@ -398,7 +518,185 @@ export default function AdminProductionPage({ onClose }: { onClose: () => void }
             onCancel={() => setEditingEpisode(null)}
           />
         )}
+
+        {editingReading && (
+          <ReadingEditor
+            reading={editingReading}
+            onSave={handleSaveReading}
+            onCancel={() => setEditingReading(null)}
+          />
+        )}
       </main>
+    </div>
+  )
+}
+
+function ReadingEditor({
+  reading,
+  onSave,
+  onCancel,
+}: {
+  reading: Partial<ReadingItem>
+  onSave: (reading: Partial<ReadingItem>) => Promise<void>
+  onCancel: () => void
+}) {
+  const [title, setTitle] = useState(reading.title || '')
+  const [summary, setSummary] = useState(reading.summary || '')
+  const [level, setLevel] = useState<CourseLevel>(reading.level || 'A1')
+  const [defaultFont, setDefaultFont] = useState<ReadingFont>(reading.defaultFont || 'serif')
+  const [content, setContent] = useState(reading.content || '')
+  const [vocabulary, setVocabulary] = useState<VocabularyItem[]>(reading.vocabulary || [])
+  const [saving, setSaving] = useState(false)
+  const [err, setErr] = useState('')
+
+  const wordCount = useMemo(() => {
+    const clean = content.trim()
+    return clean ? clean.split(/\s+/).filter(Boolean).length : 0
+  }, [content])
+
+  const updateWord = (index: number, patch: Partial<VocabularyItem>) => {
+    setVocabulary((curr) => curr.map((item, idx) => (idx === index ? { ...item, ...patch } : item)))
+  }
+
+  const addWord = () => {
+    setVocabulary((curr) => [
+      ...curr,
+      { word: '', pronunciation: '', translation: '', partOfSpeech: 'word' },
+    ])
+  }
+
+  const removeWord = (index: number) => {
+    setVocabulary((curr) => curr.filter((_, idx) => idx !== index))
+  }
+
+  const handleSave = async () => {
+    if (!title.trim() || !content.trim()) {
+      setErr('Sarlavha va matnni kiriting')
+      return
+    }
+    setSaving(true)
+    setErr('')
+    try {
+      await onSave({
+        id: reading.id,
+        title: title.trim(),
+        summary: summary.trim(),
+        level,
+        defaultFont,
+        content: content.trim(),
+        vocabulary: vocabulary.filter((v) => v.word.trim()),
+      })
+    } catch (caught) {
+      setErr(caught instanceof Error ? caught.message : 'Saqlanmadi')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="modal-backdrop">
+      <section className="editor-modal">
+        <h2>Reading matni</h2>
+        {err && <div className="admin-error">{err}</div>}
+
+        <div className="editor-grid">
+          <label>
+            Daraja
+            <select value={level} onChange={(e) => setLevel(e.target.value as CourseLevel)}>
+              {COURSE_LEVELS.map((lvl) => (
+                <option key={lvl} value={lvl}>
+                  {lvl}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Asosiy shrift
+            <select
+              value={defaultFont}
+              onChange={(e) => setDefaultFont(e.target.value as ReadingFont)}
+            >
+              <option value="serif">Kitobcha (Serif)</option>
+              <option value="sans">Zamonaviy (Sans)</option>
+              <option value="rounded">Yumshoq (Rounded)</option>
+              <option value="mono">Fokus (Mono)</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Sarlavha
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Masalan: The Power of Small Habits"
+          />
+        </label>
+
+        <label>
+          Nima haqida (cardda ko‘rinadi)
+          <input
+            value={summary}
+            onChange={(e) => setSummary(e.target.value)}
+            placeholder="Qisqacha mavzu va mazmuni..."
+          />
+        </label>
+
+        <label>
+          Matn ({wordCount} ta so‘z • ~{Math.max(1, Math.ceil(wordCount / 140))} daqiqa)
+          <textarea
+            rows={8}
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            placeholder="Reading matnini paragraflar bilan kiriting..."
+          />
+        </label>
+
+        <div className="vocab-editor-box">
+          <div className="vocab-editor-head">
+            <span>Kalit so‘zlar (matn ichida ajralib turadi)</span>
+            <button type="button" className="mini-add-btn" onClick={addWord}>
+              <Plus size={14} /> So‘z qo‘shish
+            </button>
+          </div>
+          {vocabulary.map((item, idx) => (
+            <div className="vocab-editor-row" key={idx}>
+              <input
+                placeholder="So‘z"
+                value={item.word}
+                onChange={(e) => updateWord(idx, { word: e.target.value })}
+              />
+              <input
+                placeholder="O‘qilishi"
+                value={item.pronunciation || ''}
+                onChange={(e) => updateWord(idx, { pronunciation: e.target.value })}
+              />
+              <input
+                placeholder="Tarjima"
+                value={item.translation}
+                onChange={(e) => updateWord(idx, { translation: e.target.value })}
+              />
+              <button type="button" onClick={() => removeWord(idx)} aria-label="O‘chirish">
+                <Trash2 size={14} />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="editor-actions">
+          <button type="button" onClick={onCancel}>
+            Bekor qilish
+          </button>
+          <button
+            type="button"
+            className="admin-save"
+            disabled={saving}
+            onClick={() => void handleSave()}
+          >
+            Saqlash
+          </button>
+        </div>
+      </section>
     </div>
   )
 }

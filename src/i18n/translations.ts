@@ -20,7 +20,7 @@ export type TranslationKeys = {
   navPodcasts: string
   navTests: string
   navVocabulary: string
-  navGames: string
+  navReading: string
   navProfile: string
   greeting: string
   daysUnit: string
@@ -75,92 +75,31 @@ export type TranslationKeys = {
   vocabMemorized: string
   vocabLessonsDone: string
   vocabEmpty: string
-  gamesTag: string
-  gamesTitle: string
-  gamesSubtitle: string
-  gamesLearnedPool: string
-  gamesStarterPool: string
-  gamesWordsCount: string
-  gamesBestStreak: string
-  gamesRoundsDone: string
-  gamesNeedWordsTitle: string
-  gamesNeedWordsDesc: string
-  gamesGoPodcasts: string
-  gamesTryStarter: string
-  gamesBackHub: string
-  gamesPlayBtn: string
-  gamesRandomBtn: string
-  gamesCatAll: string
-  gamesCatTranslation: string
-  gamesCatMemory: string
-  gamesCatWriting: string
-  gamesCatSpeed: string
-  gamesCatListening: string
-  gamesQuizTitle: string
-  gamesQuizDesc: string
-  gamesReverseTitle: string
-  gamesReverseDesc: string
-  gamesMatchTitle: string
-  gamesMatchDesc: string
-  gamesHiddenMatchTitle: string
-  gamesHiddenMatchDesc: string
-  gamesScrambleTitle: string
-  gamesScrambleDesc: string
-  gamesFillBlankTitle: string
-  gamesFillBlankDesc: string
-  gamesTypingTitle: string
-  gamesTypingDesc: string
-  gamesDictationTitle: string
-  gamesDictationDesc: string
-  gamesListenTitle: string
-  gamesListenDesc: string
-  gamesBlitzTitle: string
-  gamesBlitzDesc: string
-  gamesOddOneTitle: string
-  gamesOddOneDesc: string
-  gamesHangmanTitle: string
-  gamesHangmanDesc: string
-  gamesFlipTitle: string
-  gamesFlipDesc: string
-  gamesMarathonTitle: string
-  gamesMarathonDesc: string
-  gamesMixedTitle: string
-  gamesMixedDesc: string
-  gamesHintBtn: string
-  gamesCheckBtn: string
-  gamesClearBtn: string
-  gamesListenBtn: string
-  gamesSlowBtn: string
-  gamesTrueBtn: string
-  gamesFalseBtn: string
-  gamesFlipRevealBtn: string
-  gamesKnewItBtn: string
-  gamesStudyAgainBtn: string
-  gamesTypePlaceholder: string
-  gamesLivesLabel: string
-  gamesPromptPickTranslation: string
-  gamesPromptPickWord: string
-  gamesPromptBuildWord: string
-  gamesPromptListenPick: string
-  gamesPromptIsCorrect: string
-  gamesPromptFillBlank: string
-  gamesPromptTypeWord: string
-  gamesPromptDictation: string
-  gamesPromptOddOne: string
-  gamesPromptHangman: string
-  gamesPromptFlip: string
-  gamesPromptMarathon: string
-  gamesMovesLabel: string
-  gamesStreakLabel: string
-  gamesFinishTitle: string
-  gamesFinishGood: string
-  gamesFinishRetry: string
-  gamesAccuracyLabel: string
-  gamesScoreLabel: string
-  gamesCoinEarned: string
-  gamesReviewTitle: string
-  gamesPlayAgain: string
-  gamesOtherGames: string
+  readingTag: string
+  readingTitle: string
+  readingSubtitle: string
+  readingSearch: string
+  readingAllLevels: string
+  readingWordsUnit: string
+  readingMinUnit: string
+  readingKeyWordsUnit: string
+  readingReadBadge: string
+  readingOpenBtn: string
+  readingEmpty: string
+  readingBackBtn: string
+  readingFontLabel: string
+  readingFontSerif: string
+  readingFontSans: string
+  readingFontRounded: string
+  readingFontMono: string
+  readingListenBtn: string
+  readingStopBtn: string
+  readingKeyVocabTitle: string
+  readingMarkDoneBtn: string
+  readingDoneLabel: string
+  readingTotalCount: string
+  readingReadCount: string
+  readingSavedWordsCount: string
   profileTag: string
   profileTitle: string
   profileReadOnlyNote: string
@@ -180,7 +119,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30 kunlik o‘yinli podkast',
     authHeadline: 'Har kuni bir oz yaxshiroq.',
     authSubtitle:
-      'Ertalab 08:00 va kechqurun 20:00 da ochiladigan audio podkastlar, jonli matn kuzatuvi, so‘z yodlash va 15 xil o‘yin.',
+      'Ertalab 08:00 va kechqurun 20:00 da ochiladigan audio podkastlar, jonli matn kuzatuvi, so‘z yodlash va Reading maqolalari.',
     authPrompt: 'Davom etish uchun Google hisobingiz bilan kiring',
     authLegal: 'Kirish orqali foydalanish shartlari va maxfiylik siyosatiga rozilik bildirasiz.',
     authConfigMissing: 'Google Client ID sozlanmagan. .env faylini tekshiring.',
@@ -191,15 +130,15 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: '5..1 sanoq, tezlik va so‘z yodlash',
     onboardingStep2Body:
       'Dars 5 dan 0 gacha sanab boshlanadi: audio matn bilan 1× → 1.5× → 2× → 2.5× tezlikda qo‘yiladi. Keyin so‘zlarni «Yodladim» qilasiz va dars 1× tezlikda qayta eshitiladi.',
-    onboardingStep3Title: '15 xil o‘yin bilan mustahkamlang',
+    onboardingStep3Title: 'Reading bilan o‘qing va xotirada saqlang',
     onboardingStep3Body:
-      'Yodlagan so‘zlaringiz asosida 15 xil o‘yin o‘ynang: tarjima, xotira, yozish, diktant, blitz, marafon va miks. Har bir muvaffaqiyatli raund uchun +1 coin beriladi.',
+      'Reading bo‘limida turli shriftlarda matnlarni o‘qing, audio talaffuzni tinglang va muhim so‘zlarni yodda saqlab qoling.',
     onboardingNext: 'Keyingisi',
     onboardingStart: 'Boshlash',
     navPodcasts: 'Podkastlar',
     navTests: 'Testlar',
     navVocabulary: 'So‘zlar',
-    navGames: 'O‘yinlar',
+    navReading: 'Reading',
     navProfile: 'Profil',
     greeting: 'Xush kelibsiz',
     daysUnit: 'kun',
@@ -256,93 +195,31 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMemorized: 'Darslar',
     vocabLessonsDone: 'Coinlar',
     vocabEmpty: 'Podkastlarni tinglab so‘zlarni yodlaganingizda, ular shu yerda saqlanadi.',
-    gamesTag: 'SO‘Z MASHQLARI • 15 O‘YIN',
-    gamesTitle: 'O‘yinlar',
-    gamesSubtitle: 'Yodlagan so‘zlaringizni 15 xil usulda mustahkamlang',
-    gamesLearnedPool: 'Yodlagan so‘zlarim',
-    gamesStarterPool: 'Dars so‘zlari bilan mashq',
-    gamesWordsCount: 'So‘zlar',
-    gamesBestStreak: 'Eng uzun seriya',
-    gamesRoundsDone: 'O‘yinlar',
-    gamesNeedWordsTitle: 'Hali yodlangan so‘zlar yetarli emas',
-    gamesNeedWordsDesc:
-      'Avval podkast darsini yakunlab so‘zlarni yodlang yoki hozircha dars so‘zlari bilan mashq qilib ko‘ring.',
-    gamesGoPodcasts: 'Podkastlarga o‘tish',
-    gamesTryStarter: 'Dars so‘zlari bilan o‘ynash',
-    gamesBackHub: 'O‘yinlar',
-    gamesPlayBtn: 'O‘ynash',
-    gamesRandomBtn: 'Tasodifiy o‘yin',
-    gamesCatAll: 'Hammasi (15)',
-    gamesCatTranslation: 'Tarjima',
-    gamesCatMemory: 'Xotira',
-    gamesCatWriting: 'Yozish',
-    gamesCatSpeed: 'Tezlik',
-    gamesCatListening: 'Eshitish',
-    gamesQuizTitle: '1. Tarjima Quiz',
-    gamesQuizDesc: 'Inglizcha ↔ O‘zbekcha tarjimani 4 variantdan toping',
-    gamesReverseTitle: '2. Teskari Tarjima',
-    gamesReverseDesc: 'O‘zbekcha ma’noga mos inglizcha so‘zni tanlang',
-    gamesMatchTitle: '3. Juftlikni Top',
-    gamesMatchDesc: 'So‘z va tarjima ustunlarini tezda juftlang',
-    gamesHiddenMatchTitle: '4. Yopiq Xotira',
-    gamesHiddenMatchDesc: 'Yopiq kartochkalarni ochib mos juftliklarni toping',
-    gamesScrambleTitle: '5. Harflardan Yig‘',
-    gamesScrambleDesc: 'Aralashtirilgan harflardan inglizcha so‘z tuzing',
-    gamesFillBlankTitle: '6. Yashirin Harflar',
-    gamesFillBlankDesc: 'So‘zdagi tushib qolgan harflarni to‘ldiring',
-    gamesTypingTitle: '7. So‘zni Yoz',
-    gamesTypingDesc: 'Tarjimaga qarab inglizcha so‘zni o‘zingiz yozing',
-    gamesDictationTitle: '8. Audio Diktant',
-    gamesDictationDesc: 'Talaffuzni tinglang va inglizcha so‘zni yozib chiqing',
-    gamesListenTitle: '9. Eshitib Top',
-    gamesListenDesc: 'Talaffuzni tinglang va 4 variantdan tarjimani tanlang',
-    gamesBlitzTitle: '10. Tezkor Blitz',
-    gamesBlitzDesc: '10 soniya ichida tarjima to‘g‘ri yoki xatoligini ayting',
-    gamesOddOneTitle: '11. Xato Juftlikni Top',
-    gamesOddOneDesc: '4 juftlik orasidan noto‘g‘ri tarjimani aniqlang',
-    gamesHangmanTitle: '12. So‘z Qutqarish',
-    gamesHangmanDesc: '6 ta jon bilan harf tanlab yashirin so‘zni oching',
-    gamesFlipTitle: '13. Tez Flashcard',
-    gamesFlipDesc: 'Kartochkani ag‘darib o‘zingizni tekshiring',
-    gamesMarathonTitle: '14. 45s Marafon',
-    gamesMarathonDesc: '45 soniya ichida iloji boricha ko‘p so‘z toping',
-    gamesMixedTitle: '15. Katta Miks',
-    gamesMixedDesc: 'Quiz, blitz, harf yig‘ish va eshitish aralash sinovi',
-    gamesHintBtn: 'Yordam',
-    gamesCheckBtn: 'Tekshirish',
-    gamesClearBtn: 'Tozalash',
-    gamesListenBtn: 'Tinglash',
-    gamesSlowBtn: 'Sekin (0.75×)',
-    gamesTrueBtn: 'To‘g‘ri',
-    gamesFalseBtn: 'Noto‘g‘ri',
-    gamesFlipRevealBtn: 'Tarjimasini ko‘rish',
-    gamesKnewItBtn: 'Bildim',
-    gamesStudyAgainBtn: 'Qaytaraman',
-    gamesTypePlaceholder: 'Inglizcha so‘zni yozing...',
-    gamesLivesLabel: 'Jon',
-    gamesPromptPickTranslation: 'To‘g‘ri tarjimasini tanlang',
-    gamesPromptPickWord: 'Inglizcha so‘zni toping',
-    gamesPromptBuildWord: 'Ushbu tarjimaning inglizcha so‘zini yig‘ing',
-    gamesPromptListenPick: 'Eshitgan so‘zingizning tarjimasini tanlang',
-    gamesPromptIsCorrect: 'Bu tarjima to‘g‘rimi?',
-    gamesPromptFillBlank: 'Tushib qolgan harflarni to‘ldiring',
-    gamesPromptTypeWord: 'Ushbu tarjimaning inglizcha so‘zini yozing',
-    gamesPromptDictation: 'Eshitgan so‘zingizni yozing',
-    gamesPromptOddOne: 'Qaysi juftlik NOTO‘G‘RI?',
-    gamesPromptHangman: 'Harflarni tanlab so‘zni oching',
-    gamesPromptFlip: 'Ma’nosini eslang, so‘ng kartochkani ag‘daring',
-    gamesPromptMarathon: 'Vaqt tugashidan oldin tez javob bering!',
-    gamesMovesLabel: 'Urinish',
-    gamesStreakLabel: 'Seriya',
-    gamesFinishTitle: 'Raund yakunlandi!',
-    gamesFinishGood: 'Ajoyib natija! So‘zlar yaxshi mustahkamlandi.',
-    gamesFinishRetry: 'Yaxshi urinish! Xato so‘zlarni yana bir bor mashq qiling.',
-    gamesAccuracyLabel: 'Aniqlik',
-    gamesScoreLabel: 'Ball',
-    gamesCoinEarned: '+1 coin qo‘shildi!',
-    gamesReviewTitle: 'Mashq qilingan so‘zlar',
-    gamesPlayAgain: 'Yana o‘ynash',
-    gamesOtherGames: 'Barcha o‘yinlar',
+    readingTag: 'READING KUTUBXONA',
+    readingTitle: 'Reading',
+    readingSubtitle: 'Qulay shriftlarda o‘qing, tinglang va so‘zlarni yodda saqlang',
+    readingSearch: 'Sarlavha yoki mavzu qidirish...',
+    readingAllLevels: 'Barchasi',
+    readingWordsUnit: 'ta so‘z',
+    readingMinUnit: 'daqiqa',
+    readingKeyWordsUnit: 'kalit so‘z',
+    readingReadBadge: 'O‘qilgan',
+    readingOpenBtn: 'O‘qish',
+    readingEmpty: 'Hozircha bu bo‘limda reading matnlari yo‘q.',
+    readingBackBtn: 'Reading ro‘yxati',
+    readingFontLabel: 'Shrift',
+    readingFontSerif: 'Kitobcha',
+    readingFontSans: 'Zamonaviy',
+    readingFontRounded: 'Yumshoq',
+    readingFontMono: 'Fokus',
+    readingListenBtn: 'O‘qib berish',
+    readingStopBtn: 'To‘xtatish',
+    readingKeyVocabTitle: 'Matndagi muhim so‘zlar',
+    readingMarkDoneBtn: 'O‘qib bo‘ldim va so‘zlarni saqlash',
+    readingDoneLabel: 'O‘qildi',
+    readingTotalCount: 'Matnlar',
+    readingReadCount: 'O‘qilgan',
+    readingSavedWordsCount: 'So‘zlarim',
     profileTag: 'GOOGLE PROFIL',
     profileTitle: 'Profil',
     profileReadOnlyNote: 'Profil ma’lumotlari Google’dan olingan va tahrirlanmaydi.',
@@ -360,7 +237,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30-дневный игровой подкаст',
     authHeadline: 'Каждый день немного лучше.',
     authSubtitle:
-      'Утренние (08:00) и вечерние (20:00) аудио-подкасты с текстом, автоматическое ускорение, запоминание слов и 15 игр.',
+      'Утренние (08:00) и вечерние (20:00) аудио-подкасты с текстом, автоматическое ускорение, запоминание слов и Reading.',
     authPrompt: 'Войдите через Google аккаунт для начала',
     authLegal: 'Продолжая, вы принимаете условия использования и политику конфиденциальности.',
     authConfigMissing: 'Google Client ID не настроен. Проверьте файл .env.',
@@ -371,15 +248,15 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: 'Отсчёт 5..1, скорость и слова',
     onboardingStep2Body:
       'Урок начинается с отсчёта от 5 до 0: аудио с текстом звучит на 1× → 1.5× → 2× → 2.5×. Затем вы учите слова и снова слушаете на 1×.',
-    onboardingStep3Title: 'Закрепляйте слова в 15 играх',
+    onboardingStep3Title: 'Читайте тексты в Reading',
     onboardingStep3Body:
-      'Играйте в 15 разных игр по выученным словам: переводы, память, письмо, диктант, блиц, марафон и микс. За успешный раунд начисляется +1 коин.',
+      'Выбирайте удобный шрифт в разделе Reading, слушайте озвучку и сохраняйте ключевые слова в память.',
     onboardingNext: 'Далее',
     onboardingStart: 'Начать',
     navPodcasts: 'Подкасты',
     navTests: 'Тесты',
     navVocabulary: 'Словарь',
-    navGames: 'Игры',
+    navReading: 'Reading',
     navProfile: 'Профиль',
     greeting: 'Привет',
     daysUnit: 'дней',
@@ -436,93 +313,31 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMemorized: 'Уроков',
     vocabLessonsDone: 'Коины',
     vocabEmpty: 'После изучения слов в подкастах они появятся здесь.',
-    gamesTag: 'ТРЕНИРОВКА СЛОВ • 15 ИГР',
-    gamesTitle: 'Игры',
-    gamesSubtitle: 'Закрепляйте выученные слова в 15 разных форматах',
-    gamesLearnedPool: 'Мои выученные слова',
-    gamesStarterPool: 'Слова из уроков',
-    gamesWordsCount: 'Слов',
-    gamesBestStreak: 'Лучшая серия',
-    gamesRoundsDone: 'Игр',
-    gamesNeedWordsTitle: 'Пока недостаточно выученных слов',
-    gamesNeedWordsDesc:
-      'Сначала пройдите урок и выучите слова или потренируйтесь на словах из доступных уроков.',
-    gamesGoPodcasts: 'К подкастам',
-    gamesTryStarter: 'Играть со словами уроков',
-    gamesBackHub: 'Игры',
-    gamesPlayBtn: 'Играть',
-    gamesRandomBtn: 'Случайная игра',
-    gamesCatAll: 'Все (15)',
-    gamesCatTranslation: 'Перевод',
-    gamesCatMemory: 'Память',
-    gamesCatWriting: 'Письмо',
-    gamesCatSpeed: 'Скорость',
-    gamesCatListening: 'Слух',
-    gamesQuizTitle: '1. Перевод-квиз',
-    gamesQuizDesc: 'Выберите верный перевод из 4 вариантов (EN ↔ UZ)',
-    gamesReverseTitle: '2. Обратный перевод',
-    gamesReverseDesc: 'Найдите английское слово по его переводу',
-    gamesMatchTitle: '3. Найди пару',
-    gamesMatchDesc: 'Соедините столбцы английских слов и переводов',
-    gamesHiddenMatchTitle: '4. Закрытая память',
-    gamesHiddenMatchDesc: 'Открывайте закрытые карточки и ищите пары',
-    gamesScrambleTitle: '5. Собери слово',
-    gamesScrambleDesc: 'Составьте английское слово из перемешанных букв',
-    gamesFillBlankTitle: '6. Пропуски букв',
-    gamesFillBlankDesc: 'Вставьте пропущенные буквы в английское слово',
-    gamesTypingTitle: '7. Напиши слово',
-    gamesTypingDesc: 'Напечатайте английское слово по его переводу',
-    gamesDictationTitle: '8. Аудио-диктант',
-    gamesDictationDesc: 'Прослушайте произношение и запишите слово',
-    gamesListenTitle: '9. На слух',
-    gamesListenDesc: 'Прослушайте слово и выберите правильный перевод',
-    gamesBlitzTitle: '10. Быстрый блиц',
-    gamesBlitzDesc: 'Определите за 10 секунд, правильный ли перевод',
-    gamesOddOneTitle: '11. Найди ошибку',
-    gamesOddOneDesc: 'Выберите 1 неверную пару среди 4 вариантов',
-    gamesHangmanTitle: '12. Спаси слово',
-    gamesHangmanDesc: 'Откройте слово по буквам, имея 6 жизней',
-    gamesFlipTitle: '13. Флеш-карты',
-    gamesFlipDesc: 'Переворачивайте карточки и проверяйте себя',
-    gamesMarathonTitle: '14. Марафон 45с',
-    gamesMarathonDesc: 'Дайте максимум верных ответов за 45 секунд',
-    gamesMixedTitle: '15. Большой микс',
-    gamesMixedDesc: 'Смешанный раунд из квиза, блица, букв и слуха',
-    gamesHintBtn: 'Подсказка',
-    gamesCheckBtn: 'Проверить',
-    gamesClearBtn: 'Очистить',
-    gamesListenBtn: 'Слушать',
-    gamesSlowBtn: 'Медленно (0.75×)',
-    gamesTrueBtn: 'Верно',
-    gamesFalseBtn: 'Неверно',
-    gamesFlipRevealBtn: 'Показать перевод',
-    gamesKnewItBtn: 'Знаю',
-    gamesStudyAgainBtn: 'Повторить',
-    gamesTypePlaceholder: 'Введите английское слово...',
-    gamesLivesLabel: 'Жизни',
-    gamesPromptPickTranslation: 'Выберите правильный перевод',
-    gamesPromptPickWord: 'Найдите английское слово',
-    gamesPromptBuildWord: 'Соберите слово по переводу',
-    gamesPromptListenPick: 'Выберите перевод услышанного слова',
-    gamesPromptIsCorrect: 'Этот перевод правильный?',
-    gamesPromptFillBlank: 'Заполните пропущенные буквы',
-    gamesPromptTypeWord: 'Напишите английское слово для перевода',
-    gamesPromptDictation: 'Запишите услышанное слово',
-    gamesPromptOddOne: 'Какая пара НЕВЕРНАЯ?',
-    gamesPromptHangman: 'Угадайте слово по буквам',
-    gamesPromptFlip: 'Вспомните перевод и переверните карту',
-    gamesPromptMarathon: 'Отвечайте быстро, пока не вышло время!',
-    gamesMovesLabel: 'Попыток',
-    gamesStreakLabel: 'Серия',
-    gamesFinishTitle: 'Раунд завершён!',
-    gamesFinishGood: 'Отличный результат! Слова отлично закреплены.',
-    gamesFinishRetry: 'Хорошая попытка! Повторите слова с ошибками.',
-    gamesAccuracyLabel: 'Точность',
-    gamesScoreLabel: 'Счёт',
-    gamesCoinEarned: '+1 коин начислен!',
-    gamesReviewTitle: 'Слова в раунде',
-    gamesPlayAgain: 'Играть снова',
-    gamesOtherGames: 'Все игры',
+    readingTag: 'БИБЛИОТЕКА READING',
+    readingTitle: 'Reading',
+    readingSubtitle: 'Читайте в удобных шрифтах, слушайте и запоминайте слова',
+    readingSearch: 'Поиск по названию или теме...',
+    readingAllLevels: 'Все',
+    readingWordsUnit: 'слов',
+    readingMinUnit: 'мин',
+    readingKeyWordsUnit: 'ключ. слов',
+    readingReadBadge: 'Прочитано',
+    readingOpenBtn: 'Читать',
+    readingEmpty: 'В этом разделе пока нет текстов.',
+    readingBackBtn: 'К списку',
+    readingFontLabel: 'Шрифт',
+    readingFontSerif: 'Книжный',
+    readingFontSans: 'Чёткий',
+    readingFontRounded: 'Мягкий',
+    readingFontMono: 'Фокус',
+    readingListenBtn: 'Озвучить',
+    readingStopBtn: 'Стоп',
+    readingKeyVocabTitle: 'Ключевые слова текста',
+    readingMarkDoneBtn: 'Прочитано • сохранить слова',
+    readingDoneLabel: 'Прочитано',
+    readingTotalCount: 'Текстов',
+    readingReadCount: 'Прочитано',
+    readingSavedWordsCount: 'Слов',
     profileTag: 'GOOGLE ПРОФИЛЬ',
     profileTitle: 'Профиль',
     profileReadOnlyNote: 'Данные профиля получены из Google и не подлежат изменению.',
@@ -540,7 +355,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30-day gamified podcast',
     authHeadline: 'A little better every day.',
     authSubtitle:
-      'Morning (08:00) and evening (20:00) audio podcasts with live text tracking, automatic speed stages, word mastery, and 15 games.',
+      'Morning (08:00) and evening (20:00) audio podcasts with live text tracking, automatic speed stages, word mastery, and Reading.',
     authPrompt: 'Sign in with your Google account to begin',
     authLegal: 'By continuing you agree to our Terms of Use and Privacy Policy.',
     authConfigMissing: 'Google Client ID is not configured. Check your .env file.',
@@ -551,15 +366,15 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: '5..1 countdown, speed & words',
     onboardingStep2Body:
       'Each lesson counts down 5 to 0, then plays audio with text at 1× → 1.5× → 2× → 2.5×. After memorizing words, replay at 1×.',
-    onboardingStep3Title: 'Reinforce with 15 games',
+    onboardingStep3Title: 'Read & remember in Reading',
     onboardingStep3Body:
-      'Play 15 distinct games with your memorized words: translation, memory, spelling, dictation, blitz, marathon, and mixed mode. Earn +1 coin per successful round.',
+      'Explore Reading passages in comfortable fonts, listen to audio narration, and save key vocabulary straight into memory.',
     onboardingNext: 'Next',
     onboardingStart: 'Start journey',
     navPodcasts: 'Podcasts',
     navTests: 'Tests',
     navVocabulary: 'Vocabulary',
-    navGames: 'Games',
+    navReading: 'Reading',
     navProfile: 'Profile',
     greeting: 'Welcome back',
     daysUnit: 'days',
@@ -616,93 +431,31 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMemorized: 'Lessons',
     vocabLessonsDone: 'Coins',
     vocabEmpty: 'Words you memorize after finishing podcasts will appear here.',
-    gamesTag: 'WORD PRACTICE • 15 GAMES',
-    gamesTitle: 'Games',
-    gamesSubtitle: 'Strengthen your memorized vocabulary in 15 distinct ways',
-    gamesLearnedPool: 'My memorized words',
-    gamesStarterPool: 'Lesson word pool',
-    gamesWordsCount: 'Words',
-    gamesBestStreak: 'Best streak',
-    gamesRoundsDone: 'Rounds',
-    gamesNeedWordsTitle: 'Not enough memorized words yet',
-    gamesNeedWordsDesc:
-      'Complete a podcast lesson and memorize its words first, or practice with the starter lesson vocabulary.',
-    gamesGoPodcasts: 'Go to Podcasts',
-    gamesTryStarter: 'Practice lesson words',
-    gamesBackHub: 'Games',
-    gamesPlayBtn: 'Play',
-    gamesRandomBtn: 'Random game',
-    gamesCatAll: 'All (15)',
-    gamesCatTranslation: 'Translation',
-    gamesCatMemory: 'Memory',
-    gamesCatWriting: 'Writing',
-    gamesCatSpeed: 'Speed',
-    gamesCatListening: 'Listening',
-    gamesQuizTitle: '1. Translation Quiz',
-    gamesQuizDesc: 'Pick the right translation from 4 options (EN ↔ UZ)',
-    gamesReverseTitle: '2. Reverse Quiz',
-    gamesReverseDesc: 'See the meaning and pick the right English word',
-    gamesMatchTitle: '3. Memory Match',
-    gamesMatchDesc: 'Pair each English word with its matching translation',
-    gamesHiddenMatchTitle: '4. Hidden Pairs',
-    gamesHiddenMatchDesc: 'Flip hidden cards to uncover matching word pairs',
-    gamesScrambleTitle: '5. Word Builder',
-    gamesScrambleDesc: 'Assemble scrambled letters into the right word',
-    gamesFillBlankTitle: '6. Missing Letters',
-    gamesFillBlankDesc: 'Fill in the missing letters of each English word',
-    gamesTypingTitle: '7. Type the Word',
-    gamesTypingDesc: 'Type the English word yourself from its translation',
-    gamesDictationTitle: '8. Audio Dictation',
-    gamesDictationDesc: 'Listen to the pronunciation and spell the word',
-    gamesListenTitle: '9. Audio Pick',
-    gamesListenDesc: 'Listen to the pronunciation and choose the meaning',
-    gamesBlitzTitle: '10. Speed Blitz',
-    gamesBlitzDesc: 'Decide within 10 seconds if the translation is true or false',
-    gamesOddOneTitle: '11. Spot the Mistake',
-    gamesOddOneDesc: 'Find the 1 mismatched word pair among 4 options',
-    gamesHangmanTitle: '12. Word Rescue',
-    gamesHangmanDesc: 'Guess letters from A–Z before 6 lives run out',
-    gamesFlipTitle: '13. Flashcards',
-    gamesFlipDesc: 'Flip cards to test recall and mark words to review',
-    gamesMarathonTitle: '14. 45s Marathon',
-    gamesMarathonDesc: 'Answer as many words as possible in 45 seconds',
-    gamesMixedTitle: '15. Grand Mix',
-    gamesMixedDesc: 'A dynamic mix of quiz, blitz, scramble, and audio',
-    gamesHintBtn: 'Hint',
-    gamesCheckBtn: 'Check',
-    gamesClearBtn: 'Clear',
-    gamesListenBtn: 'Listen',
-    gamesSlowBtn: 'Slow (0.75×)',
-    gamesTrueBtn: 'True',
-    gamesFalseBtn: 'False',
-    gamesFlipRevealBtn: 'Reveal translation',
-    gamesKnewItBtn: 'Got it',
-    gamesStudyAgainBtn: 'Review again',
-    gamesTypePlaceholder: 'Type the English word...',
-    gamesLivesLabel: 'Lives',
-    gamesPromptPickTranslation: 'Choose the correct translation',
-    gamesPromptPickWord: 'Find the English word',
-    gamesPromptBuildWord: 'Build the English word for this translation',
-    gamesPromptListenPick: 'Select the translation of the word you heard',
-    gamesPromptIsCorrect: 'Is this translation correct?',
-    gamesPromptFillBlank: 'Fill in the missing letters',
-    gamesPromptTypeWord: 'Type the English word for this translation',
-    gamesPromptDictation: 'Type the word you heard',
-    gamesPromptOddOne: 'Which pair is WRONG?',
-    gamesPromptHangman: 'Pick letters to reveal the word',
-    gamesPromptFlip: 'Recall the meaning, then flip the card',
-    gamesPromptMarathon: 'Answer quickly before the timer hits zero!',
-    gamesMovesLabel: 'Moves',
-    gamesStreakLabel: 'Streak',
-    gamesFinishTitle: 'Round complete!',
-    gamesFinishGood: 'Great job! Your vocabulary recall is getting stronger.',
-    gamesFinishRetry: 'Nice try! Review any missed words and play again.',
-    gamesAccuracyLabel: 'Accuracy',
-    gamesScoreLabel: 'Score',
-    gamesCoinEarned: '+1 coin earned!',
-    gamesReviewTitle: 'Words practiced',
-    gamesPlayAgain: 'Play again',
-    gamesOtherGames: 'All games',
+    readingTag: 'READING LIBRARY',
+    readingTitle: 'Reading',
+    readingSubtitle: 'Read in custom typography, listen, and remember key words',
+    readingSearch: 'Search title or topic...',
+    readingAllLevels: 'All',
+    readingWordsUnit: 'words',
+    readingMinUnit: 'min',
+    readingKeyWordsUnit: 'key words',
+    readingReadBadge: 'Read',
+    readingOpenBtn: 'Read',
+    readingEmpty: 'No reading passages available yet.',
+    readingBackBtn: 'All readings',
+    readingFontLabel: 'Font',
+    readingFontSerif: 'Editorial',
+    readingFontSans: 'Modern',
+    readingFontRounded: 'Soft',
+    readingFontMono: 'Focus',
+    readingListenBtn: 'Read aloud',
+    readingStopBtn: 'Stop',
+    readingKeyVocabTitle: 'Key words from passage',
+    readingMarkDoneBtn: 'Mark as read & save words',
+    readingDoneLabel: 'Completed',
+    readingTotalCount: 'Passages',
+    readingReadCount: 'Read',
+    readingSavedWordsCount: 'Words',
     profileTag: 'GOOGLE PROFILE',
     profileTitle: 'Profile',
     profileReadOnlyNote: 'Profile details come from Google and cannot be edited.',
@@ -720,7 +473,7 @@ export const translations: Record<Language, TranslationKeys> = {
     eyebrowJourney: '30 günlük oyunlu podcast',
     authHeadline: 'Her gün biraz daha iyi.',
     authSubtitle:
-      'Sabah 08:00 ve akşam 20:00 sesli dersleri, canlı metin takibi, otomatik hız aşamaları, kelime ezberleme ve 15 oyun.',
+      'Sabah 08:00 ve akşam 20:00 sesli dersleri, canlı metin takibi, otomatik hız aşamaları, kelime ezberleme ve Reading.',
     authPrompt: 'Başlamak için Google hesabınızla giriş yapın',
     authLegal: 'Devam ederek Kullanım Şartları ve Gizlilik Politikasını kabul etmiş olursunuz.',
     authConfigMissing: 'Google Client ID ayarlanmamış. .env dosyasını kontrol edin.',
@@ -731,15 +484,15 @@ export const translations: Record<Language, TranslationKeys> = {
     onboardingStep2Title: '5..1 geri sayım, hız ve kelimeler',
     onboardingStep2Body:
       'Ders 5’ten 0’a sayarak başlar: ses ve metin 1× → 1.5× → 2× → 2.5× hızında oynar. Kelimeleri ezberledikten sonra 1× hızında tekrar dinlersiniz.',
-    onboardingStep3Title: '15 oyunla kelimeleri pekiştirin',
+    onboardingStep3Title: 'Reading ile okuyun ve hatırlayın',
     onboardingStep3Body:
-      'Ezberlediğiniz kelimelerle 15 farklı oyun oynayın: çeviri, hafıza, yazım, dikte, blitz, maraton ve karma mod. Başarılı her tur +1 coin kazandırır.',
+      'Reading bölümünde farklı yazı tipleriyle metinleri okuyun, seslendirmeyi dinleyin ve önemli kelimeleri hafızanıza kaydedin.',
     onboardingNext: 'İleri',
     onboardingStart: 'Başla',
     navPodcasts: 'Podcastler',
     navTests: 'Testler',
     navVocabulary: 'Kelimeler',
-    navGames: 'Oyunlar',
+    navReading: 'Reading',
     navProfile: 'Profil',
     greeting: 'Hoş geldiniz',
     daysUnit: 'gün',
@@ -796,93 +549,31 @@ export const translations: Record<Language, TranslationKeys> = {
     vocabMemorized: 'Dersler',
     vocabLessonsDone: 'Coinler',
     vocabEmpty: 'Podcastlerden ezberlediğiniz kelimeler burada birikir.',
-    gamesTag: 'KELİME PRATİĞİ • 15 OYUN',
-    gamesTitle: 'Oyunlar',
-    gamesSubtitle: 'Ezberlediğiniz kelimeleri 15 farklı oyunla pekiştirin',
-    gamesLearnedPool: 'Ezberlediğim kelimeler',
-    gamesStarterPool: 'Ders kelimeleriyle pratik',
-    gamesWordsCount: 'Kelime',
-    gamesBestStreak: 'En iyi seri',
-    gamesRoundsDone: 'Oyun',
-    gamesNeedWordsTitle: 'Henüz yeterli ezberlenen kelime yok',
-    gamesNeedWordsDesc:
-      'Önce bir podcast dersini tamamlayıp kelimeleri ezberleyin veya ders kelimeleriyle pratik yapın.',
-    gamesGoPodcasts: 'Podcastlere git',
-    gamesTryStarter: 'Ders kelimeleriyle oyna',
-    gamesBackHub: 'Oyunlar',
-    gamesPlayBtn: 'Oyna',
-    gamesRandomBtn: 'Rastgele oyun',
-    gamesCatAll: 'Tümü (15)',
-    gamesCatTranslation: 'Çeviri',
-    gamesCatMemory: 'Hafıza',
-    gamesCatWriting: 'Yazım',
-    gamesCatSpeed: 'Hız',
-    gamesCatListening: 'Dinleme',
-    gamesQuizTitle: '1. Çeviri Testi',
-    gamesQuizDesc: '4 seçenek arasından doğru çeviriyi bulun (EN ↔ UZ)',
-    gamesReverseTitle: '2. Ters Çeviri',
-    gamesReverseDesc: 'Anlama bakarak doğru İngilizce kelimeyi seçin',
-    gamesMatchTitle: '3. Eşleştirme',
-    gamesMatchDesc: 'İngilizce kelimeleri doğru anlamlarıyla eşleştirin',
-    gamesHiddenMatchTitle: '4. Gizli Hafıza',
-    gamesHiddenMatchDesc: 'Kapalı kartları açarak eşleşen çiftleri bulun',
-    gamesScrambleTitle: '5. Harf Dizme',
-    gamesScrambleDesc: 'Karışık harflerden doğru İngilizce kelimeyi oluşturun',
-    gamesFillBlankTitle: '6. Eksik Harfler',
-    gamesFillBlankDesc: 'Kelimedeki eksik harfleri tamamlayın',
-    gamesTypingTitle: '7. Kelimeyi Yaz',
-    gamesTypingDesc: 'Anlamına bakarak İngilizce kelimeyi kendiniz yazın',
-    gamesDictationTitle: '8. Sesli Dikte',
-    gamesDictationDesc: 'Telaffuzu dinleyin ve duyduğunuz kelimeyi yazın',
-    gamesListenTitle: '9. Dinle ve Bul',
-    gamesListenDesc: 'Telaffuzu dinleyin ve doğru çeviriyi seçin',
-    gamesBlitzTitle: '10. Hızlı Blitz',
-    gamesBlitzDesc: '10 saniye içinde çevirinin doğru olup olmadığını seçin',
-    gamesOddOneTitle: '11. Hatayı Bul',
-    gamesOddOneDesc: '4 çift arasından yanlış eşleşeni bulun',
-    gamesHangmanTitle: '12. Kelime Kurtar',
-    gamesHangmanDesc: '6 canla harf seçerek gizli kelimeyi açın',
-    gamesFlipTitle: '13. Flashcard',
-    gamesFlipDesc: 'Kartları çevirip bilginizi test edin',
-    gamesMarathonTitle: '14. 45sn Maraton',
-    gamesMarathonDesc: '45 saniye içinde olabildiğince çok kelime bilin',
-    gamesMixedTitle: '15. Büyük Karma',
-    gamesMixedDesc: 'Test, blitz, harf dizme ve dinleme karışık turu',
-    gamesHintBtn: 'İpucu',
-    gamesCheckBtn: 'Kontrol et',
-    gamesClearBtn: 'Temizle',
-    gamesListenBtn: 'Dinle',
-    gamesSlowBtn: 'Yavaş (0.75×)',
-    gamesTrueBtn: 'Doğru',
-    gamesFalseBtn: 'Yanlış',
-    gamesFlipRevealBtn: 'Çeviriyi gör',
-    gamesKnewItBtn: 'Bildim',
-    gamesStudyAgainBtn: 'Tekrar et',
-    gamesTypePlaceholder: 'İngilizce kelimeyi yazın...',
-    gamesLivesLabel: 'Can',
-    gamesPromptPickTranslation: 'Doğru çeviriyi seçin',
-    gamesPromptPickWord: 'İngilizce kelimeyi bulun',
-    gamesPromptBuildWord: 'Bu anlamın İngilizce kelimesini kurun',
-    gamesPromptListenPick: 'Duyduğunuz kelimenin çevirisini seçin',
-    gamesPromptIsCorrect: 'Bu çeviri doğru mu?',
-    gamesPromptFillBlank: 'Eksik harfleri doldurun',
-    gamesPromptTypeWord: 'Bu anlamın İngilizce kelimesini yazın',
-    gamesPromptDictation: 'Duyduğunuz kelimeyi yazın',
-    gamesPromptOddOne: 'Hangi eşleşme YANLIŞ?',
-    gamesPromptHangman: 'Harfleri seçerek kelimeyi açın',
-    gamesPromptFlip: 'Anlamını hatırlayın, sonra kartı çevirin',
-    gamesPromptMarathon: 'Süre dolmadan hızlıca yanıtlayın!',
-    gamesMovesLabel: 'Hamle',
-    gamesStreakLabel: 'Seri',
-    gamesFinishTitle: 'Tur tamamlandı!',
-    gamesFinishGood: 'Harika! Kelimeler hafızanızda daha da güçlendi.',
-    gamesFinishRetry: 'Güzel deneme! Hatalı kelimeleri tekrar edin.',
-    gamesAccuracyLabel: 'Doğruluk',
-    gamesScoreLabel: 'Puan',
-    gamesCoinEarned: '+1 coin eklendi!',
-    gamesReviewTitle: 'Çalışılan kelimeler',
-    gamesPlayAgain: 'Tekrar oyna',
-    gamesOtherGames: 'Tüm oyunlar',
+    readingTag: 'READING KÜTÜPHANESİ',
+    readingTitle: 'Reading',
+    readingSubtitle: 'Rahat yazı tipleriyle okuyun, dinleyin ve kelimeleri hatırlayın',
+    readingSearch: 'Başlık veya konu ara...',
+    readingAllLevels: 'Tümü',
+    readingWordsUnit: 'kelime',
+    readingMinUnit: 'dk',
+    readingKeyWordsUnit: 'anahtar kelime',
+    readingReadBadge: 'Okundu',
+    readingOpenBtn: 'Oku',
+    readingEmpty: 'Henüz okuma metni eklenmemiş.',
+    readingBackBtn: 'Tüm metinler',
+    readingFontLabel: 'Yazı tipi',
+    readingFontSerif: 'Kitap',
+    readingFontSans: 'Modern',
+    readingFontRounded: 'Yumuşak',
+    readingFontMono: 'Odak',
+    readingListenBtn: 'Sesli oku',
+    readingStopBtn: 'Durdur',
+    readingKeyVocabTitle: 'Metindeki önemli kelimeler',
+    readingMarkDoneBtn: 'Okudum & kelimeleri kaydet',
+    readingDoneLabel: 'Okundu',
+    readingTotalCount: 'Metin',
+    readingReadCount: 'Okunan',
+    readingSavedWordsCount: 'Kelimeler',
     profileTag: 'GOOGLE PROFİLİ',
     profileTitle: 'Profil',
     profileReadOnlyNote: 'Profil bilgileri Google üzerinden alınır ve düzenlenemez.',

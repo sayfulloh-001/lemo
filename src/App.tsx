@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import {
+  BookOpenText,
   ChevronRight,
   Coins,
-  Gamepad2,
   Headphones,
   Languages,
   Sparkles,
@@ -10,9 +10,9 @@ import {
 } from 'lucide-react'
 import { LessonPlayer } from './components/podcast/LessonPlayer'
 import { translations } from './i18n/translations'
-import { GamesPage } from './pages/GamesPage'
 import { PodcastsPage } from './pages/PodcastsPage'
 import { ProfilePage } from './pages/ProfilePage'
+import { ReadingPage } from './pages/ReadingPage'
 import { VocabularyPage } from './pages/VocabularyPage'
 import {
   authenticateWithGoogle,
@@ -24,17 +24,19 @@ import {
 } from './services/authService'
 import { listEpisodes } from './services/episodeService'
 import { EMPTY_PROGRESS, saveLessonStage } from './services/progressService'
+import { listReadings } from './services/readingService'
 import type {
   Episode,
   GoogleProfile,
   Language,
   LessonStage,
+  ReadingItem,
   UserProgress,
 } from './types/models'
 import './index.css'
 
 const AdminPage = lazy(() => import('./admin/pages/AdminProductionPage'))
-type View = 'podcasts' | 'vocabulary' | 'games' | 'profile' | 'admin'
+type View = 'podcasts' | 'vocabulary' | 'reading' | 'profile' | 'admin'
 
 declare global {
   interface Window {
@@ -65,13 +67,18 @@ export default function App() {
 
   const [progress, setProgress] = useState<UserProgress>(EMPTY_PROGRESS)
   const [episodes, setEpisodes] = useState<Episode[]>([])
+  const [readings, setReadings] = useState<ReadingItem[]>([])
   const [activeEpisode, setActiveEpisode] = useState<Episode | null>(null)
 
   const t = translations[language]
 
   const loadAppContent = useCallback(async () => {
-    const epList = await listEpisodes().catch(() => [])
+    const [epList, readingList] = await Promise.all([
+      listEpisodes().catch(() => []),
+      listReadings().catch(() => []),
+    ])
     setEpisodes(epList)
+    setReadings(readingList)
   }, [])
 
   // Load authenticated session, progress, and preferences entirely from the server
@@ -217,9 +224,11 @@ export default function App() {
     [],
   )
 
-  const handleCoinsChange = (nextCoins: number) => {
-    setProgress((prev) => ({ ...prev, coins: nextCoins }))
-  }
+  const handleReadingCompleted = useCallback(async (completedReadings: string[]) => {
+    setProgress((prev) => ({ ...prev, completedReadings }))
+    const session = await restoreSession()
+    if (session) setProgress(session.progress)
+  }, [])
 
   const handleLogout = async () => {
     await signOutSession()
@@ -413,11 +422,11 @@ export default function App() {
           </button>
           <button
             type="button"
-            className={view === 'games' ? 'active' : ''}
-            onClick={() => setView('games')}
+            className={view === 'reading' ? 'active' : ''}
+            onClick={() => setView('reading')}
           >
-            <Gamepad2 size={19} />
-            {t.navGames}
+            <BookOpenText size={19} />
+            {t.navReading}
           </button>
           <button
             type="button"
@@ -444,17 +453,16 @@ export default function App() {
             progress={progress}
             user={user}
             t={t}
-            onOpenGames={() => setView('games')}
+            onOpenReading={() => setView('reading')}
           />
         )}
-        {view === 'games' && (
-          <GamesPage
+        {view === 'reading' && (
+          <ReadingPage
+            readings={readings}
             progress={progress}
-            episodes={episodes}
             user={user}
             t={t}
-            onCoinsChange={handleCoinsChange}
-            onOpenPodcasts={() => setView('podcasts')}
+            onReadingCompleted={handleReadingCompleted}
           />
         )}
         {view === 'profile' && (
@@ -492,11 +500,11 @@ export default function App() {
         </button>
         <button
           type="button"
-          className={view === 'games' ? 'active' : ''}
-          onClick={() => setView('games')}
+          className={view === 'reading' ? 'active' : ''}
+          onClick={() => setView('reading')}
         >
-          <Gamepad2 size={21} />
-          <span>{t.navGames}</span>
+          <BookOpenText size={21} />
+          <span>{t.navReading}</span>
         </button>
         <button
           type="button"

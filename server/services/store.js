@@ -37,6 +37,90 @@ const STARTER_DAY_TITLES = [
   'Natijaga yetish', 'Yangi davr',
 ]
 
+const VALID_FONTS = new Set(['serif', 'sans', 'rounded', 'mono'])
+
+function countWords(text) {
+  const clean = String(text || '').trim()
+  if (!clean) return 0
+  return clean.split(/\s+/).filter(Boolean).length
+}
+
+function buildStarterReadings() {
+  const list = [
+    {
+      id: 'reading-morning-focus',
+      title: 'The Power of Morning Focus',
+      summary: 'Ertalabki 15 daqiqa diqqatni jamlash kun davomida qanday natija berishi haqida.',
+      level: 'A1',
+      defaultFont: 'serif',
+      content:
+        'Every morning gives you a quiet moment before the busy day begins. When you wake up and avoid checking your phone right away, your mind stays clear and calm.\n\nTry spending just fifteen minutes reading, listening to English, or writing down three small goals. Small daily habits look simple at first, but after thirty days they build strong confidence and lasting clarity.',
+      vocabulary: [
+        { word: 'Quiet', pronunciation: 'kvayet', translation: 'sokin, tinch', partOfSpeech: 'adj' },
+        { word: 'Habit', pronunciation: 'hebit', translation: 'odat', partOfSpeech: 'noun' },
+        { word: 'Confidence', pronunciation: 'konfidens', translation: 'o‘ziga ishonch', partOfSpeech: 'noun' },
+      ],
+    },
+    {
+      id: 'reading-tiny-steps',
+      title: 'Why Tiny Steps Beat Big Promises',
+      summary: 'Nima uchun katta rejalardan ko‘ra har kuni qilinadigan kichik qadamlar kuchliroq.',
+      level: 'A2',
+      defaultFont: 'sans',
+      content:
+        'Many learners start with huge motivation and promise to study for three hours every single day. After one week, work or tired evenings make that promise hard to keep.\n\nInstead of waiting for perfect energy, choose a step so small that you can do it even on a difficult day. Ten minutes of active reading and five new words daily will bring real fluency faster than one marathon weekend.',
+      vocabulary: [
+        { word: 'Motivation', pronunciation: 'motiveyshn', translation: 'ilhom, turtki', partOfSpeech: 'noun' },
+        { word: 'Fluency', pronunciation: 'fluensi', translation: 'ravon gapirish', partOfSpeech: 'noun' },
+        { word: 'Steady', pronunciation: 'stedi', translation: 'barqaror, izchil', partOfSpeech: 'adj' },
+      ],
+    },
+    {
+      id: 'reading-deep-memory',
+      title: 'How Your Brain Remembers New Words',
+      summary: 'Yangi so‘zlarni unutmasdan uzoq muddat xotirada saqlashning ilmiy usuli.',
+      level: 'B1',
+      defaultFont: 'rounded',
+      content:
+        'Reading a word inside a meaningful story activates far more of your memory than staring at a dry list. Context gives every word an anchor: you remember the scene, the emotion, and how the phrase sounded.\n\nWhen you pause to read a short passage in your preferred font and revisit the highlighted words the next day, your brain moves them from short-term memory into permanent recall.',
+      vocabulary: [
+        { word: 'Context', pronunciation: 'kontekst', translation: 'matn mazmuni, kontekst', partOfSpeech: 'noun' },
+        { word: 'Anchor', pronunciation: 'enkor', translation: 'tayanch nuqta', partOfSpeech: 'noun' },
+        { word: 'Permanent', pronunciation: 'permanent', translation: 'doimiy', partOfSpeech: 'adj' },
+      ],
+    },
+  ]
+  return list.map((item) => {
+    const wordCount = countWords(item.content)
+    return {
+      ...item,
+      wordCount,
+      readingMinutes: Math.max(1, Math.ceil(wordCount / 140)),
+      createdAt: new Date().toISOString(),
+    }
+  })
+}
+
+function mapReadingRow(row) {
+  const content = String(row.content || '')
+  const wordCount = Number(row.word_count || row.wordCount || countWords(content))
+  const defaultFont = VALID_FONTS.has(row.default_font || row.defaultFont)
+    ? row.default_font || row.defaultFont
+    : 'serif'
+  return {
+    id: String(row.id),
+    title: String(row.title || ''),
+    summary: String(row.summary || ''),
+    level: normalizeLevel(row.level),
+    content,
+    wordCount,
+    readingMinutes: Math.max(1, Math.ceil(wordCount / 140)),
+    defaultFont,
+    vocabulary: normalizeVocabulary(row.vocabulary_items, row.vocabulary),
+    createdAt: row.created_at || row.createdAt || new Date().toISOString(),
+  }
+}
+
 const MORNING_VOCAB_POOL = [
   [
     { word: 'Resilience', translation: 'qayta tiklanish kuchi', partOfSpeech: 'noun' },
@@ -136,6 +220,7 @@ function buildStarterDb() {
       { id: 'gift-4', name: 'Sound Buds', coins: 45, imageUrl: null },
     ],
     giftOrders: [],
+    readings: buildStarterReadings(),
   }
 }
 
@@ -436,6 +521,7 @@ export const store = {
             coins: Number(profile.coins || 0),
             unlockedDay: Number(profile.unlocked_day || 1),
             completedEpisodes,
+            completedReadings: Array.isArray(profile.completed_readings) ? profile.completed_readings : [],
             activeEpisodeId: activeCleared ? null : rawActiveId,
             activeStage: activeCleared ? 'idle' : profile.active_stage || 'idle',
             learnedWords: Array.isArray(profile.learned_words) ? profile.learned_words : [],
@@ -500,6 +586,7 @@ export const store = {
             coins: Number(user.coins || 0),
             unlockedDay: Number(user.unlockedDay || 1),
             completedEpisodes: user.completedEpisodes || [],
+            completedReadings: user.completedReadings || [],
             activeEpisodeId: user.activeEpisodeId || null,
             activeStage: user.activeStage || 'idle',
             learnedWords: user.learnedWords || [],
@@ -1112,6 +1199,186 @@ export const store = {
         }
         await writeLocalDb(db)
         return { testId, selectedIndex: Number(selectedIndex), isCorrect, correctIndex: test.correctIndex }
+      },
+    )
+  },
+
+  async listReadings() {
+    return runWithStore(
+      async (sb) => {
+        const { data, error } = await sb
+          .from('readings')
+          .select('*')
+          .eq('is_published', true)
+          .order('created_at', { ascending: false })
+        if (error) throw error
+        return (data || []).map(mapReadingRow)
+      },
+      async () => {
+        const db = await readLocalDb()
+        if (!Array.isArray(db.readings) || db.readings.length === 0) {
+          db.readings = buildStarterReadings()
+          await writeLocalDb(db)
+        }
+        return (db.readings || []).map(mapReadingRow)
+      },
+    )
+  },
+
+  async upsertReading(payload) {
+    const title = String(payload.title || '').trim()
+    const summary = String(payload.summary || '').trim()
+    const content = String(payload.content || '').trim()
+    if (!title || !content) {
+      const error = new Error('Reading sarlavhasi va matni kiritilishi shart')
+      error.status = 400
+      throw error
+    }
+    const level = normalizeLevel(payload.level)
+    const defaultFont = VALID_FONTS.has(payload.defaultFont) ? payload.defaultFont : 'serif'
+    const wordCount = countWords(content)
+    const vocabulary = normalizeVocabulary(payload.vocabulary)
+    const id = sanitizeId(payload.id) || `reading-${crypto.randomUUID().slice(0, 8)}`
+    const item = {
+      id,
+      title,
+      summary: summary || content.slice(0, 110),
+      level,
+      content,
+      wordCount,
+      readingMinutes: Math.max(1, Math.ceil(wordCount / 140)),
+      defaultFont,
+      vocabulary,
+      createdAt: payload.createdAt || new Date().toISOString(),
+    }
+
+    return runWithStore(
+      async (sb) => {
+        const { data, error } = await sb
+          .from('readings')
+          .upsert({
+            id: item.id,
+            title: item.title,
+            summary: item.summary,
+            level: item.level,
+            content: item.content,
+            word_count: item.wordCount,
+            default_font: item.defaultFont,
+            vocabulary_items: item.vocabulary,
+            is_published: true,
+          })
+          .select('*')
+          .single()
+        if (error) throw error
+        return mapReadingRow(data)
+      },
+      async () => {
+        const db = await readLocalDb()
+        if (!Array.isArray(db.readings)) db.readings = buildStarterReadings()
+        const idx = db.readings.findIndex((r) => r.id === item.id)
+        if (idx >= 0) db.readings[idx] = item
+        else db.readings.unshift(item)
+        await writeLocalDb(db)
+        return mapReadingRow(item)
+      },
+    )
+  },
+
+  async deleteReading(rawId) {
+    const id = sanitizeId(rawId)
+    return runWithStore(
+      async (sb) => {
+        const { error } = await sb.from('readings').delete().eq('id', id)
+        if (error) throw error
+      },
+      async () => {
+        const db = await readLocalDb()
+        if (!Array.isArray(db.readings)) return
+        db.readings = db.readings.filter((r) => r.id !== id)
+        await writeLocalDb(db)
+      },
+    )
+  },
+
+  async markReadingComplete({ email, readingId }) {
+    const normalizedEmail = email.trim().toLowerCase()
+    const readings = await this.listReadings()
+    const reading = readings.find((r) => r.id === readingId)
+    if (!reading) {
+      const error = new Error('Reading topilmadi')
+      error.status = 404
+      throw error
+    }
+    const now = new Date().toISOString()
+
+    return runWithStore(
+      async (sb) => {
+        const { data: profile, error: pErr } = await sb
+          .from('profiles')
+          .select('id, completed_readings, learned_words')
+          .eq('email', normalizedEmail)
+          .single()
+        if (pErr) throw pErr
+
+        const prevRead = Array.isArray(profile.completed_readings) ? profile.completed_readings : []
+        const nextRead = prevRead.includes(readingId) ? prevRead : [...prevRead, readingId]
+
+        const existingWords = Array.isArray(profile.learned_words) ? profile.learned_words : []
+        const wordMap = new Map(existingWords.map((w) => [String(w.word).toLowerCase(), w]))
+        for (const vocab of reading.vocabulary || []) {
+          const key = vocab.word.toLowerCase()
+          if (!wordMap.has(key)) {
+            wordMap.set(key, {
+              word: vocab.word,
+              pronunciation: vocab.pronunciation || '',
+              translation: vocab.translation,
+              partOfSpeech: vocab.partOfSpeech || 'word',
+              episodeId: readingId,
+              learnedAt: now,
+            })
+          }
+        }
+        const nextWords = Array.from(wordMap.values())
+
+        const { error: uErr } = await sb
+          .from('profiles')
+          .update({ completed_readings: nextRead, learned_words: nextWords })
+          .eq('id', profile.id)
+        if (uErr) throw uErr
+        return { completedReadings: nextRead, learnedWordsCount: nextWords.length }
+      },
+      async () => {
+        const db = await readLocalDb()
+        const user = db.users[normalizedEmail]
+        if (!user) {
+          const error = new Error('Foydalanuvchi topilmadi')
+          error.status = 404
+          throw error
+        }
+        const prevRead = Array.isArray(user.completedReadings) ? user.completedReadings : []
+        if (!prevRead.includes(readingId)) prevRead.push(readingId)
+        user.completedReadings = prevRead
+
+        const wordMap = new Map((user.learnedWords || []).map((w) => [w.word.toLowerCase(), w]))
+        for (const vocab of reading.vocabulary || []) {
+          const key = vocab.word.toLowerCase()
+          if (!wordMap.has(key)) {
+            wordMap.set(key, {
+              word: vocab.word,
+              pronunciation: vocab.pronunciation || '',
+              translation: vocab.translation,
+              partOfSpeech: vocab.partOfSpeech || 'word',
+              episodeId: readingId,
+              learnedAt: now,
+            })
+          }
+        }
+        user.learnedWords = Array.from(wordMap.values())
+        await writeLocalDb(db)
+        return {
+          completedReadings: user.completedReadings,
+          learnedWordsCount: user.learnedWords.length,
+        }
       },
     )
   },
