@@ -1315,7 +1315,7 @@ export const store = {
       async (sb) => {
         const { data: profile, error: pErr } = await sb
           .from('profiles')
-          .select('id, completed_readings, learned_words')
+          .select('*')
           .eq('email', normalizedEmail)
           .single()
         if (pErr) throw pErr
@@ -1344,16 +1344,51 @@ export const store = {
           .from('profiles')
           .update({ completed_readings: nextRead, learned_words: nextWords })
           .eq('id', profile.id)
-        if (uErr) throw uErr
-        return { completedReadings: nextRead, learnedWordsCount: nextWords.length }
+
+        if (uErr) {
+          const msg = String(uErr.message || uErr.details || '')
+          const missingCol =
+            uErr.code === '42703' ||
+            uErr.code === 'PGRST204' ||
+            msg.includes('completed_readings')
+          if (!missingCol) throw uErr
+          const { error: fallbackErr } = await sb
+            .from('profiles')
+            .update({ learned_words: nextWords })
+            .eq('id', profile.id)
+          if (fallbackErr) throw fallbackErr
+        }
+
+        return {
+          completedReadings: nextRead,
+          learnedWords: nextWords,
+          learnedWordsCount: nextWords.length,
+        }
       },
       async () => {
         const db = await readLocalDb()
-        const user = db.users[normalizedEmail]
+        let user = db.users[normalizedEmail]
         if (!user) {
-          const error = new Error('Foydalanuvchi topilmadi')
-          error.status = 404
-          throw error
+          user = {
+            id: crypto.randomUUID(),
+            email: normalizedEmail,
+            name: normalizedEmail.split('@')[0],
+            picture: null,
+            role: normalizedEmail === config.adminEmail ? 'admin' : 'user',
+            coins: 0,
+            unlockedDay: 1,
+            completedEpisodes: [],
+            completedReadings: [],
+            activeEpisodeId: null,
+            activeStage: 'idle',
+            learnedWords: [],
+            language: 'UZ',
+            theme: 'light',
+            onboarded: false,
+            createdAt: now,
+            lastActiveDate: todayIsoDate(),
+          }
+          db.users[normalizedEmail] = user
         }
         const prevRead = Array.isArray(user.completedReadings) ? user.completedReadings : []
         if (!prevRead.includes(readingId)) prevRead.push(readingId)
@@ -1377,6 +1412,7 @@ export const store = {
         await writeLocalDb(db)
         return {
           completedReadings: user.completedReadings,
+          learnedWords: user.learnedWords,
           learnedWordsCount: user.learnedWords.length,
         }
       },

@@ -14,15 +14,17 @@ import {
 } from 'lucide-react'
 import type { TranslationKeys } from '../i18n/translations'
 import { markReadingComplete } from '../services/readingService'
-import {
-  COURSE_LEVELS,
-  type CourseLevel,
-  type GoogleProfile,
-  type ReadingFont,
-  type ReadingItem,
-  type UserProgress,
-  type VocabularyItem,
+import type {
+  CourseLevel,
+  GoogleProfile,
+  LearnedWord,
+  ReadingFont,
+  ReadingItem,
+  UserProgress,
+  VocabularyItem,
 } from '../types/models'
+
+import { COURSE_LEVELS } from '../types/models'
 
 function speakText(text: string, rate = 0.94) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
@@ -52,7 +54,7 @@ export function ReadingPage({
   progress: UserProgress
   user: GoogleProfile
   t: TranslationKeys
-  onReadingCompleted: (completedReadings: string[]) => Promise<void>
+  onReadingCompleted: (completedReadings: string[], learnedWords?: LearnedWord[]) => Promise<void>
 }) {
   const firstName = user.name.split(' ')[0] || 'L'
   const [query, setQuery] = useState('')
@@ -63,6 +65,7 @@ export function ReadingPage({
   const [speaking, setSpeaking] = useState(false)
   const [activeWordTip, setActiveWordTip] = useState<VocabularyItem | null>(null)
   const [savingDone, setSavingDone] = useState(false)
+  const [saveError, setSaveError] = useState('')
 
   const completedSet = useMemo(
     () => new Set(progress.completedReadings || []),
@@ -97,6 +100,7 @@ export function ReadingPage({
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
     setSpeaking(false)
     setActiveWordTip(null)
+    setSaveError('')
     setFontStyle(item.defaultFont || 'serif')
     setActiveId(item.id)
   }
@@ -134,9 +138,12 @@ export function ReadingPage({
   const handleMarkDone = async () => {
     if (!activeReading || savingDone) return
     setSavingDone(true)
+    setSaveError('')
     try {
       const res = await markReadingComplete(activeReading.id)
-      await onReadingCompleted(res.completedReadings)
+      await onReadingCompleted(res.completedReadings, res.learnedWords)
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Saqlab bo‘lmadi')
     } finally {
       setSavingDone(false)
     }
@@ -410,6 +417,7 @@ export function ReadingPage({
           )}
 
           <div className="reader-footer-cta">
+            {saveError && <div className="admin-error">{saveError}</div>}
             <button
               type="button"
               className={`primary-button ${completedSet.has(activeReading.id) ? 'is-completed' : ''}`}
@@ -417,7 +425,11 @@ export function ReadingPage({
               onClick={() => void handleMarkDone()}
             >
               <Check size={18} />
-              {completedSet.has(activeReading.id) ? t.readingDoneLabel : t.readingMarkDoneBtn}
+              {savingDone
+                ? '...'
+                : completedSet.has(activeReading.id)
+                  ? t.readingDoneLabel
+                  : t.readingMarkDoneBtn}
             </button>
           </div>
         </article>

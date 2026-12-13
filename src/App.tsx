@@ -29,6 +29,7 @@ import type {
   Episode,
   GoogleProfile,
   Language,
+  LearnedWord,
   LessonStage,
   ReadingItem,
   UserProgress,
@@ -88,8 +89,18 @@ export default function App() {
       const session = await restoreSession()
       if (!active) return
       if (session) {
+        let localRead: string[] = []
+        try {
+          const raw = localStorage.getItem(`lemo_read_${session.user.email.toLowerCase()}`)
+          if (raw) localRead = JSON.parse(raw) as string[]
+        } catch {
+          // Ignore storage error
+        }
+        const mergedRead = Array.from(
+          new Set([...(session.progress.completedReadings || []), ...localRead]),
+        )
         setUser(session.user)
-        setProgress(session.progress)
+        setProgress({ ...session.progress, completedReadings: mergedRead })
         setLanguage(session.preferences.language)
         setDarkMode(session.preferences.theme === 'dark')
         if (!session.preferences.onboarded) {
@@ -135,8 +146,18 @@ export default function App() {
           setAuthError('')
           void authenticateWithGoogle(response.credential)
             .then(async (session) => {
+              let localRead: string[] = []
+              try {
+                const raw = localStorage.getItem(`lemo_read_${session.user.email.toLowerCase()}`)
+                if (raw) localRead = JSON.parse(raw) as string[]
+              } catch {
+                // Ignore storage error
+              }
+              const mergedRead = Array.from(
+                new Set([...(session.progress.completedReadings || []), ...localRead]),
+              )
               setUser(session.user)
-              setProgress(session.progress)
+              setProgress({ ...session.progress, completedReadings: mergedRead })
               setLanguage(session.preferences.language)
               setDarkMode(session.preferences.theme === 'dark')
               await loadAppContent()
@@ -224,11 +245,31 @@ export default function App() {
     [],
   )
 
-  const handleReadingCompleted = useCallback(async (completedReadings: string[]) => {
-    setProgress((prev) => ({ ...prev, completedReadings }))
-    const session = await restoreSession()
-    if (session) setProgress(session.progress)
-  }, [])
+  const handleReadingCompleted = useCallback(
+    async (completedReadings: string[], learnedWords?: LearnedWord[]) => {
+      const mergedRead = Array.from(
+        new Set([...(progress.completedReadings || []), ...completedReadings]),
+      )
+      setProgress((prev) => ({
+        ...prev,
+        completedReadings: Array.from(
+          new Set([...(prev.completedReadings || []), ...completedReadings]),
+        ),
+        learnedWords: learnedWords && learnedWords.length > 0 ? learnedWords : prev.learnedWords,
+      }))
+      if (user) {
+        try {
+          localStorage.setItem(
+            `lemo_read_${user.email.toLowerCase()}`,
+            JSON.stringify(mergedRead),
+          )
+        } catch {
+          // Ignore storage error
+        }
+      }
+    },
+    [progress.completedReadings, user],
+  )
 
   const handleLogout = async () => {
     await signOutSession()
